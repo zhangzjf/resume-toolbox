@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>简历精修助手 · 本地诊断不上传</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='16' fill='%2316382b'/%3E%3Cpath d='M20 18h24v6H20zM20 30h18v6H20zM20 42h12v6H20z' fill='%232e7d5b'/%3E%3Ccircle cx='44' cy='44' r='8' fill='%23d08536'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #f4f5f4; --card: #fff; --line: #e6e9e7; --line-soft: #edf0ed;
+  --ink: #18241e; --ink-2: #3f4f46; --ink-3: #5c6a62; --muted: #8a938d;
+  --green: #1d4a37; --green-deep: #16382b; --green-bar: #2e7d5b; --orange: #d08536; --red: #cd4a55;
+  --radius: 14px;
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+button { font-family: inherit; cursor: pointer; }
+input, textarea, select { font-family: inherit; }
+
+header { background: var(--card); border-bottom: 1px solid var(--line); }
+.topbar { max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand svg { width: 32px; height: 32px; flex: none; }
+.brand h1 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: .2px; }
+.brand p { margin: 0; font-size: 11.5px; color: var(--muted); }
+.badge { display: inline-flex; align-items: center; gap: 6px; background: #eaf1ec; color: var(--green); border-radius: 999px; padding: 5px 13px; font-size: 12px; font-weight: 600; }
+.badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--green-bar); }
+
+main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 42px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.tab { border: 1px solid var(--line); background: var(--card); color: var(--ink-2); border-radius: 999px; padding: 7px 16px; font-size: 13px; font-weight: 600; }
+.tab.active { background: var(--green-deep); color: #eef4ef; border-color: var(--green-deep); }
+
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: 0 1px 2px rgba(20,40,30,.04); margin-bottom: 14px; }
+.panel.hidden { display: none; }
+.panel h2 { margin: 0 0 4px; font-size: 15px; font-weight: 800; }
+.panel .sub { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+.panel textarea { width: 100%; border: 1px solid #d8ded9; border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.7; outline: none; resize: vertical; color: var(--ink); background: #fff; }
+.panel textarea:focus { border-color: var(--green-bar); box-shadow: 0 0 0 3px rgba(46,125,91,.12); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+.btn { border: 1px solid var(--line); background: var(--card); color: var(--ink-2); border-radius: 999px; padding: 8px 18px; font-size: 13px; }
+.btn:hover { background: #f3f6f3; }
+.btn-primary { background: var(--green-deep); color: #eef4ef; border-color: var(--green-deep); font-weight: 700; }
+.btn-primary:hover { background: #1d4a37; }
+.btn-sm { padding: 5px 13px; font-size: 12.5px; border-radius: 8px; }
+.field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+.field label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.field input, .field select { border: 1px solid #d8ded9; border-radius: 8px; padding: 8px 11px; font-size: 13px; outline: none; background: #fff; color: var(--ink); }
+.field input:focus { border-color: var(--green-bar); box-shadow: 0 0 0 3px rgba(46,125,91,.12); }
+
+.score-box { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; border: 1px solid var(--line-soft); border-radius: 12px; padding: 16px 20px; margin-bottom: 14px; }
+.score-num { font-size: 44px; font-weight: 800; letter-spacing: -1px; color: var(--green); line-height: 1; }
+.score-num small { font-size: 14px; color: var(--muted); font-weight: 600; }
+.score-meta { flex: 1; min-width: 180px; }
+.score-label { font-size: 15px; font-weight: 800; }
+.score-desc { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+.dims { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.dim { border: 1px solid var(--line-soft); border-radius: 10px; padding: 10px 12px; }
+.dim-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.dim-top span:last-child { color: var(--muted); }
+.dim-bar { height: 6px; border-radius: 3px; background: #e8ece9; margin-top: 7px; overflow: hidden; }
+.dim-bar i { display: block; height: 100%; border-radius: 3px; background: var(--green-bar); }
+.dim-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+
+.list-box { border: 1px solid var(--line-soft); border-radius: 10px; padding: 12px 16px; margin-bottom: 12px; }
+.list-box h3 { margin: 0 0 8px; font-size: 13.5px; font-weight: 800; }
+.list-box ul { margin: 0; padding-left: 18px; }
+.list-box li { font-size: 13px; color: var(--ink-3); line-height: 1.8; margin: 2px 0; }
+.list-box li b { color: var(--ink-2); }
+.list-box.issues li::marker { color: var(--red); }
+.list-box.good li::marker { color: var(--green-bar); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border-radius: 999px; padding: 3px 11px; font-size: 12px; }
+.chip.hit { background: #eaf1ec; color: var(--green); }
+.chip.miss { background: #fdf0ef; color: #b0443f; }
+
+.meter { height: 10px; border-radius: 5px; background: #e8ece9; overflow: hidden; margin: 8px 0; }
+.meter i { display: block; height: 100%; background: linear-gradient(90deg, #2e7d5b, #4f9c76); }
+.jd-stat { font-size: 13px; color: var(--ink-3); margin: 6px 0 12px; }
+.jd-stat b { color: var(--green); font-size: 16px; }
+
+.out-box { position: relative; }
+.out-box textarea { min-height: 220px; background: #f9fbf9; }
+.copy-tip { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+
+.tpl { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.tpl-card { border: 1px solid var(--line-soft); border-radius: 10px; padding: 12px 16px; }
+.tpl-card h3 { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: var(--ink-2); }
+.tpl-card table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.tpl-card td { padding: 4px 6px; border-bottom: 1px dashed #eceeec; color: var(--ink-3); vertical-align: top; }
+.tpl-card td:first-child { color: var(--red); text-decoration: line-through; white-space: nowrap; }
+.tpl-card td:last-child { color: var(--green); }
+.tpl-card ul { margin: 0; padding-left: 16px; }
+.tpl-card li { font-size: 12.5px; color: var(--ink-3); line-height: 1.8; }
+.tpl-card .hl { color: var(--green); font-weight: 600; }
+
+.overlay { position: fixed; inset: 0; background: rgba(15,28,22,.35); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.overlay.hidden { display: none; }
+.modal { width: min(520px, 100%); background: var(--card); border-radius: 16px; padding: 24px; box-shadow: 0 24px 70px rgba(10,25,18,.25); }
+.modal h3 { margin: 0 0 4px; font-size: 17px; font-weight: 800; }
+.modal .sub { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
+.modal .field { margin-bottom: 12px; }
+.modal-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+.modal-actions .right { display: flex; gap: 10px; }
+.ai-out textarea { min-height: 180px; background: #f9fbf9; }
+.toast { position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%); background: var(--green-deep); color: #eef4ef; font-size: 13px; padding: 9px 18px; border-radius: 999px; box-shadow: 0 10px 30px rgba(10,25,18,.25); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 200; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(-4px); }
+
+@media (max-width: 720px) {
+  .two-col { grid-template-columns: 1fr; }
+  main, .topbar { padding-left: 14px; padding-right: 14px; }
+}
+
+/* ===== 产品化：Hero / 功能卡 / 三步 / FAQ / 页脚 ===== */
+.hero { position: relative; overflow: hidden; background: linear-gradient(135deg, #f6faf7 0%, #eef5ef 55%, #e7f0e9 100%); border: 1px solid #dfe9e1; border-radius: 20px; padding: 40px 44px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.hero-glow { position: absolute; right: -140px; top: -140px; width: 420px; height: 420px; background: radial-gradient(circle, rgba(46,125,91,.18), transparent 65%); pointer-events: none; }
+.hero-left { position: relative; z-index: 1; max-width: 640px; }
+.hero-badge { display: inline-flex; align-items: center; background: #fff; border: 1px solid #d9e5dc; color: var(--green); border-radius: 999px; padding: 5px 14px; font-size: 12px; font-weight: 600; margin-bottom: 16px; }
+.hero h1 { margin: 0 0 12px; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.22; font-weight: 800; letter-spacing: -0.8px; color: var(--ink); }
+.hero h1 .hl { color: var(--green); }
+.hero-sub { margin: 0 0 20px; font-size: 15px; line-height: 1.85; color: var(--ink-3); max-width: 560px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-lg { padding: 12px 26px; font-size: 15px; }
+.trust { margin-top: 16px; font-size: 12.5px; color: var(--muted); }
+.hero-right { position: relative; z-index: 1; flex: none; }
+.mock-card { width: 250px; background: #fff; border: 1px solid #dfe9e1; border-radius: 14px; padding: 16px 18px; box-shadow: 0 18px 40px rgba(20,60,40,.12); transform: rotate(2deg); }
+.mock-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+.mock-score { font-size: 26px; font-weight: 800; color: var(--orange); }
+.mock-score small { font-size: 11px; color: var(--muted); font-weight: 600; }
+.mock-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ink-3); margin: 7px 0; }
+.mock-row span:first-child { width: 56px; flex: none; }
+.mock-row .bar { flex: 1; height: 5px; background: #e8ece9; border-radius: 3px; overflow: hidden; }
+.mock-row .bar i { display: block; height: 100%; background: var(--green-bar); border-radius: 3px; }
+.mock-row b { width: 18px; text-align: right; font-weight: 700; color: var(--ink-2); font-size: 11px; }
+.mock-tip { margin-top: 12px; font-size: 11px; color: var(--muted); text-align: center; border-top: 1px dashed #e4ebe5; padding-top: 8px; }
+.features { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.fcard { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(20,40,30,.04); }
+.ficon { width: 40px; height: 40px; border-radius: 12px; background: #eef4ee; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 10px; }
+.fcard b { display: block; font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+.fcard span { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.how { margin: 6px 0 18px; }
+.how h2, .faq h2 { font-size: 19px; font-weight: 800; margin: 0 0 14px; letter-spacing: -0.2px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+.step i { width: 28px; height: 28px; border-radius: 9px; background: var(--green-deep); color: #eef4ef; display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 800; font-size: 14px; margin-bottom: 6px; }
+.step b { font-size: 13.5px; font-weight: 800; }
+.step span { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.faq { margin: 6px 0 20px; }
+.faq details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-bottom: 8px; }
+.faq summary { cursor: pointer; font-size: 13.5px; font-weight: 700; color: var(--ink-2); list-style: none; display: flex; align-items: center; gap: 8px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: "＋"; color: var(--green); font-weight: 800; font-size: 13px; }
+.faq details[open] summary::before { content: "−"; }
+.faq details[open] summary { color: var(--green); }
+.faq details p { margin: 8px 0 0; font-size: 13px; color: var(--ink-3); line-height: 1.8; }
+footer.site-foot {
+  max-width: 1180px; margin: 0 auto; padding: 16px 24px 36px;
+  border-top: 1px solid var(--line);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  text-align: center; font-size: 12px; color: var(--muted);
+}
+footer.site-foot .foot-line { line-height: 1.7; }
+footer.site-foot b { color: var(--ink-3); }
+footer.site-foot .foot-top { color: var(--muted-2); text-decoration: none; font-size: 12px; margin-top: 2px; }
+footer.site-foot .foot-top:hover { color: var(--green); }
+
+/* ===== 快速导航 / 吸顶 Tabs / 卡片可点 ===== */
+.quicknav { display: none; gap: 4px; }
+.quicknav button { border: 0; background: transparent; color: var(--muted-2); font-size: 13px; padding: 6px 12px; border-radius: 9px; font-weight: 600; }
+.quicknav button:hover { background: #eef4ee; color: var(--green); }
+@media (min-width: 860px) { .quicknav { display: flex; } }
+.tabs { position: sticky; top: 0; z-index: 50; background: rgba(244,245,244,.94); backdrop-filter: blur(10px); padding: 10px 0; margin: 0 0 12px; }
+.fcard { cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s; }
+.fcard:hover { transform: translateY(-2px); border-color: #c9d8cd; box-shadow: 0 8px 22px rgba(20,60,40,.08); }
+.fcard b { transition: color .15s; }
+.fcard:hover b { color: var(--green); }
+.hero { padding: 28px 34px; }
+.hero-sub { margin-bottom: 16px; }
+.trust { margin-top: 12px; }
+
+/* ===== 移动端布局修复：Hero 换行、卡片下移、按钮全宽 ===== */
+.hero { flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .hero { flex-direction: column; align-items: flex-start; padding: 22px 18px; gap: 18px; }
+  .hero-right { width: 100%; }
+  .mock-card { width: 100%; max-width: 340px; transform: none; margin: 0 auto; box-shadow: 0 8px 20px rgba(20,60,40,.08); }
+  .hero h1 { font-size: 30px; letter-spacing: -0.4px; }
+  .hero-sub { font-size: 14px; margin-bottom: 14px; }
+  .hero-actions { width: 100%; }
+  .hero-actions .btn-lg { width: 100%; justify-content: center; }
+  .hero-badge { font-size: 11px; padding: 4px 10px; }
+  .topbar { padding: 10px 14px; gap: 10px; }
+  .trust { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="4" y="4" width="56" height="56" rx="16" fill="#16382b"/>
+        <path d="M20 18h24v6H20zM20 30h18v6H20zM20 42h12v6H20z" fill="#2e7d5b"/>
+        <circle cx="44" cy="44" r="8" fill="#d08536"/>
+      </svg>
+      <div>
+        <h1>简历精修助手</h1>
+        <p>体检评分 · JD 匹配 · AI 精修提示词</p>
+      </div>
+    </div>
+    <nav class="quicknav">
+      <button data-goto-tab="check">简历体检</button>
+      <button data-goto-tab="jd">JD 匹配</button>
+      <button data-goto-tab="prompt">AI 精修</button>
+      <button data-goto-tab="tpl">模板话术</button>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div class="badge"><i></i>默认纯本地处理 · 可选 AI 联网诊断</div>
+      <button class="btn btn-sm" id="aiSettingsBtn">AI 设置</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-left">
+      <div class="hero-badge">✓ 免费体检 · ✓ 本地处理不上传 · ✓ 手机电脑都能用</div>
+      <h1>简历投了几十份，<br><span class="hl">连一个电话都没有？</span></h1>
+      <p class="hero-sub">先花 10 秒做个体检：6 个维度打分，找出拖后腿的地方；再让 AI 按目标岗位帮你改到"能投出去"。</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" data-goto="resume">免费开始体检 →</button>
+        <button class="btn btn-lg" data-goto="tabs">看看功能</button>
+      </div>
+      <div class="trust">🔒 简历不上传服务器 · 无需注册 · 支持 Word 直接上传</div>
+    </div>
+    <div class="hero-right">
+      <div class="mock-card">
+        <div class="mock-head"><span>简历体检 · 示例</span><span class="mock-score">53<small>/100</small></span></div>
+        <div class="mock-row"><span>联系方式</span><span class="bar"><i style="width:100%"></i></span><b>15</b></div>
+        <div class="mock-row"><span>结构完整</span><span class="bar"><i style="width:100%"></i></span><b>20</b></div>
+        <div class="mock-row"><span>量化成果</span><span class="bar"><i style="width:0%"></i></span><b>0</b></div>
+        <div class="mock-row"><span>动词质量</span><span class="bar"><i style="width:20%"></i></span><b>4</b></div>
+        <div class="mock-row"><span>篇幅格式</span><span class="bar"><i style="width:55%"></i></span><b>14</b></div>
+        <div class="mock-tip">↑ 你的简历能打多少分？</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能卡片 -->
+  <section class="features" id="features">
+    <div class="fcard" data-goto-tab="check"><div class="ficon">📋</div><b>简历体检 →</b><span>6 维度打分，10 秒出报告，问题清单+改进建议</span></div>
+    <div class="fcard" data-goto-tab="jd"><div class="ficon">🎯</div><b>JD 匹配 →</b><span>对照目标岗位关键词，缺什么补什么，提高过筛率</span></div>
+    <div class="fcard" data-goto-tab="prompt"><div class="ficon">🤖</div><b>AI 精修 →</b><span>一键生成精修版简历 + 每条修改说明，改哪条都有依据</span></div>
+    <div class="fcard" data-goto-tab="tpl"><div class="ficon">📚</div><b>模板话术 →</b><span>弱动词替换表、量化句式、STAR 法则，照着写就行</span></div>
+  </section>
+
+  <!-- 三步流程 -->
+  <section class="how" id="how">
+    <h2>三步，从 50 分到能投出去</h2>
+    <div class="steps">
+      <div class="step"><i>1</i><b>粘贴或上传简历</b><span>Word / 文本都行，一份简历全局共用</span></div>
+      <div class="step"><i>2</i><b>体检 + JD 对照</b><span>看分数、找问题、对关键词</span></div>
+      <div class="step"><i>3</i><b>AI 精修 / 复制提示词</b><span>一键出精修版，或拿去给任意 AI 改</span></div>
+    </div>
+  </section>
+
+
+
+  <section class="panel" id="panel-resume">
+    <h2>简历内容（全局共用）</h2>
+    <div class="sub">上传或粘贴一份简历，下面的体检、JD 匹配、AI 精修都用它——不用重复上传。简历仅保存在本机浏览器。</div>
+    <textarea id="resumeText" placeholder="把简历内容粘贴到这里（姓名、联系方式、教育、工作经历、项目、技能等）..." style="min-height:170px"></textarea>
+    <div class="actions">
+      <button class="btn" id="checkSample">载入示例</button>
+      <button class="btn" id="checkClear">清空</button>
+      <label class="btn" style="border:1px solid var(--line);padding:8px 18px;cursor:pointer">上传 txt/md/docx
+        <input type="file" id="cvFile" accept=".txt,.md,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" hidden>
+      </label>
+    </div>
+  </section>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-tab="check">简历体检</button>
+    <button class="tab" data-tab="jd">JD 匹配</button>
+    <button class="tab" data-tab="prompt">AI 精修提示词</button>
+    <button class="tab" data-tab="tpl">模板与话术</button>
+  </div>
+
+  <!-- 简历体检 -->
+  <section class="panel" id="panel-check">
+    <h2>简历体检</h2>
+    <div class="sub">对上方「简历内容」做体检评分——改完简历再点一次就会重新评估。</div>
+    <div class="actions" style="margin-top:0">
+      <button class="btn btn-primary" id="checkRun">开始体检</button>
+    </div>
+    <div id="checkResult" style="display:none;margin-top:16px">
+      <div class="score-box">
+        <div class="score-num" id="scoreNum">0<small> / 100</small></div>
+        <div class="score-meta">
+          <div class="score-label" id="scoreLabel"></div>
+          <div class="score-desc" id="scoreDesc"></div>
+        </div>
+        <button class="btn btn-sm" id="copyReport">复制报告</button>
+      </div>
+      <div class="dims" id="dims"></div>
+      <div class="list-box issues">
+        <h3>❌ 需要改进的地方</h3>
+        <ul id="problemList"></ul>
+      </div>
+      <div class="list-box good">
+        <h3>✅ 做得好的地方</h3>
+        <ul id="goodList"></ul>
+      </div>
+      <div class="list-box">
+        <h3>💡 改进建议</h3>
+        <ul id="suggestList"></ul>
+      </div>
+      <div class="actions" style="margin-top:4px">
+        <button class="btn btn-primary" id="aiCheckBtn">🤖 AI 深度诊断</button>
+        <span class="copy-tip" id="aiCheckStatus">需要先配置 API Key（右上角「AI 设置」）</span>
+      </div>
+      <div class="out-box ai-out" id="aiCheckOut" style="display:none;margin-top:12px">
+        <textarea id="aiCheckText" readonly placeholder="AI 诊断结果"></textarea>
+        <div class="copy-tip"><button class="btn btn-sm" id="aiCheckCopy">复制 AI 诊断</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JD 匹配 -->
+  <section class="panel hidden" id="panel-jd">
+    <h2>JD 匹配</h2>
+    <div class="sub">粘贴简历和目标岗位 JD，看看关键词覆盖了多少、缺了哪些。</div>
+    <div class="field" style="margin-bottom:0">
+      <label>目标岗位 JD（简历取自上方「简历内容」，全局共用）</label>
+      <textarea id="jdText" placeholder="粘贴岗位职责、任职要求..." style="min-height:160px"></textarea>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="jdRun">开始匹配</button>
+      <button class="btn" id="jdSample">载入示例</button>
+    </div>
+    <div id="jdResult" style="display:none;margin-top:16px">
+      <div class="jd-stat">关键词覆盖率：<b id="jdCoverage">0%</b>（命中 <span id="jdHitNum">0</span> / <span id="jdTotalNum">0</span> 个关键词）</div>
+      <div class="meter"><i id="jdMeter" style="width:0%"></i></div>
+      <div class="list-box good" style="margin-top:12px">
+        <h3>✅ 已覆盖的关键词</h3>
+        <div class="chips" id="jdHitChips"></div>
+      </div>
+      <div class="list-box issues">
+        <h3>❌ 缺失的关键词（建议补进简历）</h3>
+        <div class="chips" id="jdMissChips"></div>
+      </div>
+      <div class="actions" style="margin-top:4px">
+        <button class="btn btn-primary" id="aiJdBtn">🤖 AI 匹配分析</button>
+        <span class="copy-tip" id="aiJdStatus">需要先配置 API Key（右上角「AI 设置」）</span>
+      </div>
+      <div class="out-box ai-out" id="aiJdOut" style="display:none;margin-top:12px">
+        <textarea id="aiJdText" readonly placeholder="AI 匹配分析结果"></textarea>
+        <div class="copy-tip"><button class="btn btn-sm" id="aiJdCopy">复制 AI 分析</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI 精修提示词 -->
+  <section class="panel hidden" id="panel-prompt">
+    <h2>AI 精修提示词</h2>
+    <div class="sub">生成一段"精修指令"复制给任意 AI 用；如果已配置 API Key（右上角「AI 设置」），可以直接点「生成并让 AI 精修」，一步拿到精修结果。</div>
+    <div class="two-col">
+      <div class="field"><label>目标岗位</label><input id="pgJob" placeholder="例：产品运营 / 前端开发 / 行政专员"></div>
+      <div class="field"><label>精修风格</label>
+        <select id="pgStyle">
+          <option value="专业严谨，突出成果和数据" selected>专业严谨（推荐）</option>
+          <option value="简洁有力，一句话说清一件事">简洁有力</option>
+          <option value="突出成长和潜力，适合转行">突出成长（转行友好）</option>
+        </select>
+      </div>
+    </div>
+    <div class="copy-tip" style="font-size:12px;color:var(--muted);margin:2px 0 10px">简历取自上方「简历内容」（全局共用），修改一次对所有模块生效。</div>
+    <div class="actions">
+      <button class="btn btn-primary" id="pgRun">生成提示词</button>
+      <button class="btn btn-primary" id="pgRunAi">🚀 生成并让 AI 精修</button>
+      <button class="btn" id="pgCopy">复制提示词</button>
+      <span class="copy-tip" id="pgAiStatus">配置 API Key 后可直接出结果（右上角「AI 设置」）</span>
+    </div>
+    <div id="pgCheck" style="display:none;margin-top:10px;font-size:12px;line-height:1.9;color:var(--ink-3);border:1px solid var(--line-soft);background:#fafbfa;border-radius:8px;padding:8px 12px"></div>
+    <div class="out-box" style="margin-top:12px">
+      <textarea id="pgOut" readonly placeholder="生成后出现在这里，直接复制给 AI 用"></textarea>
+      <div class="copy-tip">提示：把生成的内容粘到任意 AI 对话框发送即可；AI 会返回精修后的简历 + 修改说明。</div>
+    </div>
+    <div class="out-box ai-out" id="pgAiOutBox" style="display:none;margin-top:12px">
+      <textarea id="pgAiOut" readonly placeholder="AI 精修结果"></textarea>
+      <div class="copy-tip"><button class="btn btn-sm" id="pgAiCopy">复制精修结果</button></div>
+    </div>
+  </section>
+
+  <!-- 模板与话术 -->
+  <section class="panel hidden" id="panel-tpl">
+    <h2>模板与话术</h2>
+    <div class="sub">弱动词替换、量化句式、STAR 法则、常见问题——写简历直接套用。</div>
+    <div class="tpl">
+      <div class="tpl-card">
+        <h3>弱动词 → 强动词</h3>
+        <table>
+          <tr><td>负责</td><td class="hl">主导 / 统筹 / 推进</td></tr>
+          <tr><td>参与</td><td class="hl">推动 / 深度参与 / 主导</td></tr>
+          <tr><td>协助</td><td class="hl">支持 / 协同 / 配合完成</td></tr>
+          <tr><td>帮助</td><td class="hl">赋能 / 支撑 / 提升</td></tr>
+          <tr><td>做了</td><td class="hl">落地 / 搭建 / 完成</td></tr>
+          <tr><td>了解 / 熟悉</td><td class="hl">熟练运用 / 精通（慎用）</td></tr>
+        </table>
+      </div>
+      <div class="tpl-card">
+        <h3>量化表达句式</h3>
+        <ul>
+          <li>「动词 + 对象 + 结果」：优化下单流程，转化率提升 <span class="hl">12%</span></li>
+          <li>「动词 + 规模 + 时效」：主导 3 人团队，<span class="hl">2 周</span>完成活动从 0 到 1 落地</li>
+          <li>「动词 + 成本/收益」：通过自动化工具，每月节省 <span class="hl">40 小时</span>人力</li>
+          <li>没有数字怎么办：写「频率 + 规模 + 结果」，如「每周处理 200+ 订单，0 投诉」</li>
+        </ul>
+      </div>
+      <div class="tpl-card">
+        <h3>STAR 法则（写经历）</h3>
+        <ul>
+          <li><b>S 情境</b>：当时什么背景/问题</li>
+          <li><b>T 任务</b>：我要达成什么目标</li>
+          <li><b>A 行动</b>：我具体做了什么（动词开头）</li>
+          <li><b>R 结果</b>：结果如何（数字/对比）</li>
+        </ul>
+        <p style="font-size:12px;color:var(--muted);margin:6px 0 0">示例：接手 0 转化率的下单页 → 目标提升转化 → 重构结算流程并做 A/B 测试 → 转化率 3.2% → 5.1%</p>
+      </div>
+      <div class="tpl-card">
+        <h3>自我评价模板</h3>
+        <ul>
+          <li>X 年<span class="hl">目标领域</span>经验，熟悉 <span class="hl">核心技能 1/2/3</span></li>
+          <li>擅长 <span class="hl">具体能力</span>，曾 <span class="hl">量化成果</span></li>
+          <li>性格：<span class="hl">用事说人</span>——做过什么证明你靠谱，而不是自夸</li>
+        </ul>
+      </div>
+      <div class="tpl-card">
+        <h3>常见问题</h3>
+        <ul>
+          <li>篇幅：<b>1 页最佳</b>（应届 1 页，资深可 2 页）</li>
+          <li>照片：非必要不放；要放就放正装白底</li>
+          <li>邮箱：用 QQ 邮箱也行，但建议用 Foxmail/163/企业邮箱显得专业</li>
+          <li>诚实第一：可以包装，不要编造（背调会露馅）</li>
+          <li>文件名：`姓名-岗位-电话.pdf`</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <h2>常见问题</h2>
+    <details><summary>体检要花钱吗？要注册吗？</summary><p>免费，不用注册。体检、JD 匹配、模板话术全部本地免费；只有"AI 精修"需要你自己配置一个 DeepSeek API Key（按量付费，单次几分钱）。</p></details>
+    <details><summary>我的简历会被上传吗？</summary><p>不会。所有处理都在你的浏览器里完成，简历只保存在你本机的浏览器存储里。AI 精修是你主动点按钮时才发送给模型接口，你可以选择不点。</p></details>
+    <details><summary>支持 Word / PDF 吗？</summary><p>支持 .txt / .md / .docx（Word 直接上传）。PDF 暂不支持自动解析，建议另存为 Word 或复制文字粘贴。</p></details>
+    <details><summary>体检评分准吗？</summary><p>评分基于规则引擎（联系方式、结构、量化、动词、篇幅、格式），是"客观体检"不是"招聘结论"——分数低说明有明确可改的地方，照着建议改一定会变好。</p></details>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-line"><b>简历精修助手</b> · 体检评分 + JD 匹配 + AI 精修</div>
+  <div class="foot-line">本地处理不上传 · 无需注册 · 手机可用</div>
+  <a class="foot-top" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">回到顶部 ↑</a>
+</footer>
+
+<div class="overlay hidden" id="aiOverlay">
+  <div class="modal">
+    <h3>AI 设置（可选）</h3>
+    <div class="sub">填了 Key 才能用"AI 深度诊断"。Key 只保存在本机浏览器，不会上传到任何服务器；不填就用免费规则版。</div>
+    <div class="field"><label for="aiKey">API Key</label><input id="aiKey" type="password" placeholder="sk-..." autocomplete="off"></div>
+    <div class="field"><label for="aiBase">接口地址（OpenAI 兼容）</label><input id="aiBase" placeholder="https://api.deepseek.com"></div>
+    <div class="field"><label for="aiModel">模型</label><input id="aiModel" placeholder="deepseek-chat"></div>
+    <div class="copy-tip" style="font-size:11.5px;color:var(--muted);line-height:1.7">没有 Key？到 platform.deepseek.com 注册创建（按量付费，单次诊断约几分钱）。任何 OpenAI 兼容接口都可以用。</div>
+    <div class="modal-actions">
+      <button class="btn" id="aiClear">清除 Key</button>
+      <div class="right">
+        <button class="btn" id="aiCancel">取消</button>
+        <button class="btn btn-primary" id="aiSave">保存</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove("show"), 2400);
+}
+
+/* ================= DOCX 解析（纯前端） ================= */
+function u16(u8, o) { return u8[o] | (u8[o + 1] << 8); }
+function u32(u8, o) { return (u8[o] | (u8[o + 1] << 8) | (u8[o + 2] << 16) | (u8[o + 3] << 24)) >>> 0; }
+async function inflateRaw(bytes) {
+  if (typeof DecompressionStream === "undefined") throw new Error("当前浏览器不支持解压 docx，请复制文字粘贴");
+  const ds = new DecompressionStream("deflate-raw");
+  const stream = new Blob([bytes]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function unzipEntry(u8, target) {
+  let eocd = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) {
+    if (u8[i] === 0x50 && u8[i + 1] === 0x4b && u8[i + 2] === 0x05 && u8[i + 3] === 0x06) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error("不是有效的 docx 文件");
+  const count = u16(u8, eocd + 10), cdOff = u32(u8, eocd + 16);
+  let p = cdOff;
+  for (let n = 0; n < count; n++) {
+    if (!(u8[p] === 0x50 && u8[p + 1] === 0x4b && u8[p + 2] === 0x01 && u8[p + 3] === 0x02)) break;
+    const method = u16(u8, p + 10);
+    const csize = u32(u8, p + 20);
+    const fnLen = u16(u8, p + 28), extraLen = u16(u8, p + 30), commentLen = u16(u8, p + 32);
+    const localOff = u32(u8, p + 42);
+    const name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + fnLen));
+    if (name === target) {
+      if (!(u8[localOff] === 0x50 && u8[localOff + 1] === 0x4b && u8[localOff + 2] === 0x03 && u8[localOff + 3] === 0x04)) throw new Error("docx 结构异常");
+      const lFnLen = u16(u8, localOff + 26), lExtraLen = u16(u8, localOff + 28);
+      const start = localOff + 30 + lFnLen + lExtraLen;
+      const comp = u8.subarray(start, start + csize);
+      if (method === 0) return comp;
+      return await inflateRaw(comp);
+    }
+    p += 46 + fnLen + extraLen + commentLen;
+  }
+  throw new Error("docx 里找不到正文");
+}
+async function readDocx(file) {
+  const u8 = new Uint8Array(await file.arrayBuffer());
+  const xmlBytes = await unzipEntry(u8, "word/document.xml");
+  const xml = new TextDecoder().decode(xmlBytes);
+  const doc = new DOMParser().parseFromString(xml, "application/xml");
+  const ns = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+  const paras = doc.getElementsByTagNameNS(ns, "p");
+  const lines = [];
+  if (paras.length) {
+    for (let i = 0; i < paras.length; i++) {
+      const ts = paras[i].getElementsByTagNameNS(ns, "t");
+      let s2 = "";
+      for (let j = 0; j < ts.length; j++) s2 += ts[j].textContent || "";
+      s2 = s2.trim();
+      if (s2) lines.push(s2);
+    }
+  } else {
+    const ts = doc.getElementsByTagNameNS(ns, "t");
+    for (let j = 0; j < ts.length; j++) lines.push(ts[j].textContent || "");
+  }
+  return lines.join("\n");
+}
+
+/* ================= 简历体检 ================= */
+const WEAK_VERBS = ["负责", "参与", "协助", "帮助", "做了", "进行", "完成", "跟进"];
+const STRONG_VERBS = ["主导", "推动", "统筹", "搭建", "优化", "提升", "推进", "落地", "设计", "实现", "梳理", "制定", "策划", "管理", "开发", "带领", "整合", "复盘"];
+const SECTION_WORDS = ["个人信息", "教育", "经历", "工作经历", "实习", "项目", "技能", "证书", "荣誉", "奖项", "自我评价", "个人优势", "求职意向"];
+
+function analyzeResume(text) {
+  const t = text.trim();
+  const result = { total: 0, dims: [], problems: [], goods: [], suggestions: [] };
+  if (!t) { return result; }
+  const len = t.replace(/\s/g, "").length;
+
+  // 1) 联系方式完整度 (15)
+  const hasPhone = /1[3-9]\d{9}/.test(t);
+  const hasEmail = /[\w.+-]+@[\w-]+(\.[\w-]+)+/.test(t);
+  const hasName = /(姓名|名字)[：:]\s*\S{1,5}/.test(t) || /^[\u4e00-\u9fa5]{2,4}\s*$/m.test(t.split("\n")[0] || "");
+  let contact = 0;
+  if (hasPhone) contact += 5; if (hasEmail) contact += 6; if (hasName) contact += 4;
+  result.dims.push({ name: "联系方式", score: contact, max: 15, note: (hasPhone ? "手机号 ✓ " : "缺手机号 ✗ ") + (hasEmail ? "邮箱 ✓ " : "缺邮箱 ✗ ") + (hasName ? "姓名 ✓" : "缺姓名 ✗") });
+
+  // 2) 结构完整度 (20)
+  const hitSections = SECTION_WORDS.filter((w) => t.includes(w));
+  const structScore = Math.min(20, hitSections.length * 4);
+  result.dims.push({ name: "结构完整度", score: structScore, max: 20, note: hitSections.length ? "包含： " + hitSections.slice(0, 6).join("、") : "缺少教育/经历/技能等分区" });
+
+  // 3) 量化数据 (25)：剔除手机号、邮箱、年份等干扰
+  const t2 = t.replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, " ").replace(/1[3-9]\d{9}/g, " ");
+  const unitNums = (t2.match(/(\d+(\.\d+)?\s*(%|万|元|个|人|次|小时|天|月|年|项|条|倍|份|场))/g) || []).length;
+  const plainNums = (t2.match(/(?<![\d.])\d{2,4}(?![\d.])/g) || []).filter((n) => !/^(19|20)\d{2}$/.test(n)).length;
+  const numCount = unitNums + plainNums;
+  const quantScore = Math.min(25, numCount * 5);
+  result.dims.push({ name: "量化成果", score: quantScore, max: 25, note: numCount ? "检测到 " + numCount + " 处数字/数据" : "没有任何数字——HR 最爱看数字" });
+
+  // 4) 动词质量 (20)
+  let weak = 0, strong = 0;
+  WEAK_VERBS.forEach((v) => { weak += (t.split(v).length - 1); });
+  STRONG_VERBS.forEach((v) => { strong += (t.split(v).length - 1); });
+  const verbScore = Math.min(20, strong * 2 + (weak === 0 ? 4 : 0));
+  result.dims.push({ name: "动词质量", score: verbScore, max: 20, note: "强动词 " + strong + " 处 / 弱动词 " + weak + " 处" });
+
+  // 5) 篇幅 (10)
+  let sizeScore = 0;
+  if (len >= 200 && len <= 800) sizeScore = 10;
+  else if (len > 800 && len <= 1200) sizeScore = 6;
+  else if (len > 1200) sizeScore = 2;
+  else sizeScore = 4;
+  result.dims.push({ name: "篇幅", score: sizeScore, max: 10, note: len + " 字" + (len < 200 ? "，偏短" : len > 1200 ? "，偏长建议压缩" : "，长度合适") });
+
+  // 6) 格式 (10)
+  const bullets = (t.match(/[•●·\-*]|\d+[.、]|[一二三四五六七八九十]+[、.]/g) || []).length;
+  const longLines = (t.match(/[^\n]{100,}/g) || []).length;
+  let fmt = 0;
+  if (bullets >= 5) fmt += 6; else if (bullets > 0) fmt += 3;
+  if (longLines === 0) fmt += 4;
+  result.dims.push({ name: "格式易读性", score: fmt, max: 10, note: bullets + " 处列表符号" + (longLines ? "，有 " + longLines + " 行超长文本" : "，分段清晰") });
+
+  result.total = result.dims.reduce((a, d) => a + d.score, 0);
+
+  // 问题与建议
+  if (!hasPhone) result.problems.push("缺少手机号——招聘方第一眼就要能联系到你");
+  if (!hasEmail) result.problems.push("缺少邮箱——建议用 163/Foxmail 等常见邮箱");
+  if (!hitSections.includes("技能")) result.problems.push("没有技能/能力栏——建议单独列出核心技能");
+  if (!hitSections.includes("经历")) result.problems.push("没有工作/实习/项目经历——经历是简历的灵魂");
+  if (numCount === 0) result.problems.push("全篇没有任何数字——每条经历都应该有可量化的结果");
+  if (weak > 0) result.problems.push("使用了 " + weak + " 处弱动词（负责/参与/协助等）——换成主导/推动/优化等");
+  if (len > 1200) result.problems.push("篇幅偏长（" + len + " 字）——建议压缩到 1 页以内");
+  if (len < 200) result.problems.push("篇幅偏短——信息不足，HR 无法判断你的能力");
+
+  if (hasPhone && hasEmail) result.goods.push("联系方式齐全，方便 HR 联系");
+  if (hitSections.length >= 3) result.goods.push("简历结构完整（有 " + hitSections.length + " 个分区）");
+  if (strong >= 3) result.goods.push("使用了 " + strong + " 处强动词，表达有力");
+  if (numCount >= 5) result.goods.push("包含 " + numCount + " 处量化数据，说服力强");
+
+  // 建议
+  result.suggestions = [
+    "每条经历用「动词 + 对象 + 结果（数字）」的句式：优化下单流程，转化率提升 12%。",
+    "弱动词全部替换：负责→主导、参与→推动、协助→支持，详见「模板与话术」页。",
+    "只保留与目标岗位相关的经历，按 STAR 法则写清背景-任务-行动-结果。",
+    "简历文件命名：姓名-岗位-电话.pdf；导出 PDF 防止格式错乱。",
+    "投递前用「JD 匹配」页对照岗位关键词，缺什么补什么。"
+  ];
+  if (numCount === 0) result.suggestions.unshift("优先补充数字：处理量、增长百分比、节省时间、覆盖人数、达成率等。");
+  return result;
+}
+
+function renderCheck(r) {
+  $("checkResult").style.display = "block";
+  $("scoreNum").innerHTML = r.total + "<small> / 100</small>";
+  let label, desc;
+  if (r.total >= 85) { label = "优秀"; desc = "已经是一份有竞争力的简历，微调即可投递。"; }
+  else if (r.total >= 70) { label = "良好"; desc = "基础不错，补齐下面的短板会更有竞争力。"; }
+  else if (r.total >= 50) { label = "一般"; desc = "有明显短板，按改进建议逐条优化后会有明显提升。"; }
+  else { label = "待提升"; desc = "问题较多，建议重点重写经历部分，按建议逐条改。"; }
+  $("scoreLabel").textContent = label + " · " + r.total + " 分";
+  $("scoreDesc").textContent = desc;
+
+  const colors = ["#2e7d5b", "#2e7d5b", "#d08536", "#2e7d5b", "#8a938d", "#8a938d"];
+  $("dims").innerHTML = r.dims.map((d, i) => {
+    const pct = Math.round(d.score / d.max * 100);
+    return "<div class='dim'><div class='dim-top'><span>" + d.name + "</span><span>" + d.score + " / " + d.max + "</span></div>" +
+      "<div class='dim-bar'><i style='width:" + pct + "%;background:" + colors[i] + "'></i></div>" +
+      "<div class='dim-note'>" + d.note + "</div></div>";
+  }).join("");
+
+  const ul = (arr) => arr.length ? arr.map((x) => "<li>" + x + "</li>").join("") : "<li>暂无</li>";
+  $("problemList").innerHTML = ul(r.problems);
+  $("goodList").innerHTML = ul(r.goods);
+  $("suggestList").innerHTML = ul(r.suggestions);
+}
+
+/* ================= JD 匹配 ================= */
+const STOP_WORDS = "的 了 和 与 或 在 是 有 我们 你们 他们 要求 岗位 职责 工作 负责 需要 具备 熟悉 优先 以及 相关 经验 能力 者 等 以上 以下 良好 优秀 具备 具有 完成 参与 协助 支持 配合 进行 提供 优化 提升 相关 专业 学历 本科 硕士 以上 优先 岗位职责 任职要求 工作内容 职位 描述 职责描述".split(/\s+/);
+const SKILL_WORDS = ["Python", "Java", "JavaScript", "TypeScript", "Go", "SQL", "Excel", "PPT", "Word", "Photoshop", "PS", "CAD", "数据分析", "数据运营", "用户增长", "活动策划", "社群运营", "内容运营", "产品运营", "用户运营", "新媒体", "电商", "直播", "短视频", "剪辑", "设计", "UI", "UI设计", "平面设计", "项目管理", "沟通", "抗压", "团队管理", "销售", "客户", "英语", "财务", "会计", "审计", "人力", "招聘", "行政", "客服", "供应链", "物流", "采购", "营销", "SEO", "SEM", "AI", "人工智能", "小程序", "开发", "测试", "运维", "架构", "算法", "爬虫", "机器学习", "深度学习"];
+
+function extractKeywords(jd) {
+  const found = [];
+  const lower = jd.toLowerCase();
+  SKILL_WORDS.forEach((s) => {
+    if (lower.includes(s.toLowerCase()) && !found.includes(s)) found.push(s);
+  });
+  // 中文片段补充
+  const parts = jd.split(/[，。；;、,.\n\r\t（）()【】\[\]：:！!？?/\\|]+/);
+  parts.forEach((p) => {
+    const w = p.trim();
+    if (w.length >= 2 && w.length <= 12 && !STOP_WORDS.includes(w) && !/^\d+$/.test(w) && !found.includes(w)) {
+      // 过滤纯停用组合
+      if (!STOP_WORDS.some((s) => w === s || (w.length <= 2 && w.includes(s)))) found.push(w);
+    }
+  });
+  // 去重，最多 20 个
+  return [...new Set(found)].slice(0, 20);
+}
+
+function jdMatch(resume, jd) {
+  const keys = extractKeywords(jd);
+  const lower = resume.toLowerCase();
+  const hit = [], miss = [];
+  keys.forEach((k) => {
+    if (lower.includes(k.toLowerCase())) hit.push(k); else miss.push(k);
+  });
+  const coverage = keys.length ? Math.round(hit.length / keys.length * 100) : 0;
+  return { keys, hit, miss, coverage };
+}
+
+/* ================= AI 提示词 ================= */
+function promptCheck() {
+  const job = $("pgJob").value.trim();
+  const resume = $("resumeText").value.trim();
+  const style = $("pgStyle").value;
+  const items = [];
+  items.push(["身份设定（资深 HR / 简历顾问）", true]);
+  items.push(["目标岗位：" + (job || "未填写（建议补上，精修更有针对性）"), !!job]);
+  items.push(["风格设定：" + style.slice(0, 14), true]);
+  items.push(["约束 1：保留真实信息、不编造", true]);
+  items.push(["约束 2：量化结果 + 强动词改写", true]);
+  items.push(["约束 3：篇幅 1–2 页", true]);
+  items.push(["输出格式：精修全文 + 修改说明", true]);
+  items.push(["简历内容已嵌入（" + resume.length + " 字）", resume.length > 0]);
+  return items;
+}
+function renderPromptCheck() {
+  const box = $("pgCheck");
+  const items = promptCheck();
+  const bad = items.filter((x) => !x[1]).length;
+  box.style.display = "block";
+  box.innerHTML = "<b style='color:" + (bad ? "var(--red)" : "var(--green)") + "'>" +
+    (bad ? "⚠️ 提示词有 " + bad + " 项待完善" : "✓ 提示词自检通过，可以放心复制使用") + "</b><br>" +
+    items.map((x) => (x[1] ? "✓ " : "✗ ") + x[0]).join("<br>");
+}
+function buildPrompt() {
+  const job = $("pgJob").value.trim() || "目标岗位";
+  const style = $("pgStyle").value;
+  const resume = $("resumeText").value.trim();
+  if (!resume) { toast("先粘贴简历原文"); return; }
+  return "你是一位资深 HR 和简历顾问，擅长把普通简历改写成专业、有竞争力的版本。\n\n" +
+    "【目标岗位】" + job + "\n" +
+    "【精修风格】" + style + "\n\n" +
+    "请按以下要求精修我的简历：\n" +
+    "1. 保留真实信息，不编造任何经历\n" +
+    "2. 每条经历用「动词 + 对象 + 结果（数字）」句式重写\n" +
+    "3. 突出与目标岗位匹配的关键词和成果\n" +
+    "4. 弱动词（负责/参与/协助）替换为强动词（主导/推动/优化/搭建）\n" +
+    "5. 优化个人信息区、分区结构、篇幅（控制在 1–2 页）\n" +
+    "6. 最后输出：精修后的简历全文 + 修改说明清单（逐条说明改了什么、为什么）\n\n" +
+    "我的简历如下：\n" + resume;
+}
+
+/* ================= 事件 ================= */
+const RESUME_KEY = "resume.global";
+function saveResume() { try { localStorage.setItem(RESUME_KEY, $("resumeText").value); } catch (e) { /* 隐私模式忽略 */ } }
+function loadResume() { try { const v = localStorage.getItem(RESUME_KEY); if (v) $("resumeText").value = v; } catch (e) { /* 隐私模式忽略 */ } }
+
+function bind() {
+  $("resumeText").addEventListener("input", saveResume);
+  loadResume();
+
+  document.querySelectorAll("[data-goto]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = b.getAttribute("data-goto");
+      var el = t === "resume" ? $("panel-resume") : $("tabs");
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (t === "resume" && $("resumeText")) setTimeout(function () { $("resumeText").focus(); }, 450);
+    });
+  });
+
+  function switchTab(name, scroll) {
+    document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x.dataset.tab === name));
+    ["check", "jd", "prompt", "tpl"].forEach((n) => {
+      $("panel-" + n).classList.toggle("hidden", n !== name);
+    });
+    var el = $("panel-" + name);
+    if (scroll && el) {
+      setTimeout(function () { el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+    }
+  }
+  document.querySelectorAll(".tab").forEach((t) => {
+    t.addEventListener("click", () => switchTab(t.dataset.tab, false));
+  });
+  document.querySelectorAll("[data-goto-tab]").forEach(function (b) {
+    b.addEventListener("click", function () { switchTab(b.getAttribute("data-goto-tab"), true); });
+  });
+
+  // 体检
+  $("checkRun").addEventListener("click", () => {
+    const r = analyzeResume($("resumeText").value);
+    if (!r.dims.length) { toast("先粘贴简历内容"); return; }
+    renderCheck(r);
+    $("checkResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  $("checkSample").addEventListener("click", () => {
+    $("resumeText").value = "姓名：张三  电话：13800138000  邮箱：zhangsan@example.com\n\n教育经历\n2018-2022 某某大学 计算机专业 本科\n\n工作经历\n2022-2024 某互联网公司 负责用户增长相关工作，参与产品优化\n2024-2025 某电商公司 协助运营团队完成活动策划\n\n技能\n熟悉 Excel、PPT、SQL\n\n自我评价\n认真负责，学习能力强，能吃苦。";
+    saveResume();
+  });
+  $("checkClear").addEventListener("click", () => { $("resumeText").value = ""; saveResume(); $("checkResult").style.display = "none"; });
+  $("cvFile").addEventListener("change", async (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const name = (f.name || "").toLowerCase();
+    e.target.value = "";
+    try {
+      if (name.endsWith(".docx")) {
+        toast("正在解析 Word 文档…");
+        const text = await readDocx(f);
+        if (!text || !text.trim()) throw new Error("没有读到文字（可能是纯图片/扫描件）");
+        $("resumeText").value = text;
+        saveResume();
+        toast("已读入 Word 简历：" + f.name);
+      } else if (name.endsWith(".pdf")) {
+        toast("暂不支持直接解析 PDF，请另存为 Word（.docx）或复制文字粘贴");
+      } else if (name.endsWith(".doc")) {
+        toast("老版 .doc 不支持，请另存为 .docx 后上传");
+      } else {
+        const reader = new FileReader();
+        reader.onload = () => { $("resumeText").value = String(reader.result || ""); saveResume(); toast("已读入：" + f.name); };
+        reader.readAsText(f);
+      }
+    } catch (err) {
+      toast("读取失败：" + (err.message || err));
+    }
+  });
+  $("copyReport").addEventListener("click", () => {
+    const r = analyzeResume($("resumeText").value);
+    const txt = "【简历体检报告】\n得分：" + r.total + "/100\n\n" +
+      r.dims.map((d) => d.name + "：" + d.score + "/" + d.max + "（" + d.note + "）").join("\n") +
+      "\n\n需要改进：\n" + r.problems.map((p, i) => (i + 1) + ". " + p).join("\n") +
+      "\n\n改进建议：\n" + r.suggestions.map((s, i) => (i + 1) + ". " + s).join("\n");
+    copyText(txt, "报告已复制");
+  });
+
+  // JD 匹配
+  $("jdRun").addEventListener("click", () => {
+    const resume = $("resumeText").value;
+    const jd = $("jdText").value;
+    if (!resume.trim() || !jd.trim()) { toast("简历和 JD 都要填"); return; }
+    const m = jdMatch(resume, jd);
+    $("jdResult").style.display = "block";
+    $("jdCoverage").textContent = m.coverage + "%";
+    $("jdHitNum").textContent = m.hit.length;
+    $("jdTotalNum").textContent = m.keys.length;
+    $("jdMeter").style.width = m.coverage + "%";
+    $("jdHitChips").innerHTML = m.hit.length ? m.hit.map((k) => "<span class='chip hit'>" + k + "</span>").join("") : "<span style='font-size:12px;color:var(--muted)'>无</span>";
+    $("jdMissChips").innerHTML = m.miss.length ? m.miss.map((k) => "<span class='chip miss'>" + k + "</span>").join("") : "<span style='font-size:12px;color:var(--green)'>全部覆盖，很好！</span>";
+    $("jdResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  $("jdSample").addEventListener("click", () => {
+    if (!$("resumeText").value.trim()) {
+      $("resumeText").value = "姓名：李四  电话：13912345678  邮箱：lisi2020@qq.com\n\n教育经历\n2018.09-2022.06 某某大学 工商管理 本科\n\n工作经历\n2022.07-2024.03 某某电商公司 负责店铺运营，参与活动策划\n2024.04-2024.12 某某广告公司 协助客户对接，帮助团队做新媒体\n\n技能\n熟悉 Office、PS、剪映";
+      saveResume();
+    }
+    $("jdText").value = "职位：产品运营。任职要求：1. 3 年以上互联网产品运营经验；2. 熟悉数据分析，熟练使用 SQL、Excel；3. 有用户增长、活动策划、社群运营经验者优先；4. 具备良好的沟通能力和抗压能力；5. 有新媒体运营经验加分。";
+  });
+
+  // 提示词
+  $("pgRun").addEventListener("click", () => { const p = buildPrompt(); if (!p) return; $("pgOut").value = p; renderPromptCheck(); });
+  $("pgCopy").addEventListener("click", () => {
+    const v = $("pgOut").value || buildPrompt();
+    if (!v) return;
+    $("pgOut").value = v;
+    copyText(v, "提示词已复制，去 AI 对话框粘贴吧");
+  });
+}
+
+function copyText(txt, okMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => toast(okMsg || "已复制")).catch(() => fallbackCopy(txt, okMsg));
+  } else fallbackCopy(txt, okMsg);
+}
+function fallbackCopy(txt, okMsg) {
+  const ta = document.createElement("textarea");
+  ta.value = txt;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); toast(okMsg || "已复制"); } catch { toast("复制失败，请手动选择复制"); }
+  ta.remove();
+}
+
+
+/* ================= AI 模式（可选，浏览器直连） ================= */
+const AI = {
+  key: localStorage.getItem("resume.aiKey") || "",
+  base: localStorage.getItem("resume.aiBase") || "https://api.deepseek.com",
+  model: localStorage.getItem("resume.aiModel") || "deepseek-chat",
+};
+function aiReady() { return !!AI.key; }
+function refreshAiStatus() {
+  const st = aiReady() ? "AI 已就绪，可直接深度诊断 ✓" : "需要先配置 API Key（右上角「AI 设置」）";
+  ["aiCheckStatus", "aiJdStatus", "pgAiStatus"].forEach(function (id) {
+    var el = $(id);
+    if (el) el.textContent = st;
+  });
+}
+function openAiModal() {
+  $("aiKey").value = AI.key;
+  $("aiBase").value = AI.base;
+  $("aiModel").value = AI.model;
+  $("aiOverlay").classList.remove("hidden");
+}
+async function aiCall(system, user) {
+  if (!AI.key) throw new Error("请先在右上角「AI 设置」里填 API Key");
+  var ctrl = new AbortController();
+  var timer = setTimeout(function () { ctrl.abort(); }, 120000);
+  try {
+    var res = await fetch(String(AI.base || "https://api.deepseek.com").replace(/\/+$/, "") + "/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + AI.key },
+      body: JSON.stringify({
+        model: AI.model || "deepseek-chat",
+        messages: [
+          { role: "system", content: system },
+          { role: "user", content: user },
+        ],
+        temperature: 0.7,
+        max_tokens: 2000,
+      }),
+      signal: ctrl.signal,
+    });
+    var text = await res.text();
+    if (!res.ok) {
+      var msg = "接口返回错误 " + res.status;
+      if (res.status === 401 || res.status === 403) msg = "API Key 无效或没有权限（去 DeepSeek 控制台检查）";
+      else if (res.status === 402) msg = "账户余额不足，请先充值";
+      else if (res.status === 429) msg = "请求太频繁，稍等几秒再试";
+      throw new Error(msg);
+    }
+    var json = JSON.parse(text);
+    var content = json && json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content;
+    if (!content) throw new Error("模型没有返回内容，请重试");
+    return content;
+  } catch (e) {
+    if (e && e.name === "AbortError") throw new Error("请求超时，请重试");
+    if (e && e.name === "TypeError") throw new Error("无法连接接口（可能浏览器跨域限制或网络问题）。可以改用「AI 精修提示词」页，复制内容到任意 AI 对话框使用。");
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function bindAi() {
+  $("aiSettingsBtn").addEventListener("click", openAiModal);
+  $("aiCancel").addEventListener("click", function () { $("aiOverlay").classList.add("hidden"); });
+  $("aiOverlay").addEventListener("click", function (e) { if (e.target === $("aiOverlay")) $("aiOverlay").classList.add("hidden"); });
+  $("aiSave").addEventListener("click", function () {
+    var k = $("aiKey").value.trim();
+    if (!k) { toast("请输入 API Key"); return; }
+    AI.key = k;
+    AI.base = $("aiBase").value.trim() || "https://api.deepseek.com";
+    AI.model = $("aiModel").value.trim() || "deepseek-chat";
+    localStorage.setItem("resume.aiKey", AI.key);
+    localStorage.setItem("resume.aiBase", AI.base);
+    localStorage.setItem("resume.aiModel", AI.model);
+    refreshAiStatus();
+    $("aiOverlay").classList.add("hidden");
+    toast("AI 设置已保存（仅存本机）");
+  });
+  $("aiClear").addEventListener("click", function () {
+    AI.key = "";
+    localStorage.removeItem("resume.aiKey");
+    refreshAiStatus();
+    toast("已清除 API Key");
+  });
+
+  $("aiCheckBtn").addEventListener("click", async function () {
+    var resume = $("resumeText").value.trim();
+    if (!resume) { toast("先粘贴简历内容"); return; }
+    if (!aiReady()) { openAiModal(); return; }
+    $("aiCheckStatus").textContent = "AI 诊断中，请稍候…";
+    $("aiCheckOut").style.display = "block";
+    $("aiCheckText").value = "AI 诊断中…";
+    try {
+      var r = await aiCall(
+        "你是一位资深 HR 和简历顾问。请用中文对这份简历做深度诊断，输出：\n1. 总体评分（0-100，说明理由）\n2. 分维度点评：个人信息、教育与经历、量化成果、动词表达、篇幅格式\n3. 最关键的 3 个问题（按严重程度排序）\n4. 具体改写示例：挑 1-2 条经历给「原文 → 改写后」对比\n5. 一句话总结建议",
+        resume
+      );
+      $("aiCheckText").value = r;
+      $("aiCheckStatus").textContent = "AI 诊断完成 ✓";
+    } catch (e) {
+      $("aiCheckText").value = "诊断失败：" + e.message;
+      $("aiCheckStatus").textContent = "诊断失败";
+    }
+  });
+
+  $("aiJdBtn").addEventListener("click", async function () {
+    var resume = $("resumeText").value.trim();
+    var jd = $("jdText").value.trim();
+    if (!resume || !jd) { toast("简历和 JD 都要填"); return; }
+    if (!aiReady()) { openAiModal(); return; }
+    $("aiJdStatus").textContent = "AI 分析中，请稍候…";
+    $("aiJdOut").style.display = "block";
+    $("aiJdText").value = "AI 分析中…";
+    try {
+      var r = await aiCall(
+        "你是资深招聘顾问。请对比候选人的简历和目标岗位 JD，用中文输出：\n1. 匹配度评分（0-100）\n2. 命中与缺失的关键词（分别列出）\n3. 简历中可以弱化或删除的无关内容\n4. 针对缺失项的具体补充建议（每条可执行）\n5. 面试预判：HR 最可能追问的 2 个问题",
+        "【简历】\n" + resume + "\n\n【JD】\n" + jd
+      );
+      $("aiJdText").value = r;
+      $("aiJdStatus").textContent = "AI 分析完成 ✓";
+    } catch (e) {
+      $("aiJdText").value = "分析失败：" + e.message;
+      $("aiJdStatus").textContent = "分析失败";
+    }
+  });
+
+  $("aiCheckCopy").addEventListener("click", function () { copyText($("aiCheckText").value, "AI 诊断已复制"); });
+  $("aiJdCopy").addEventListener("click", function () { copyText($("aiJdText").value, "AI 分析已复制"); });
+
+  // 提示词页：一键生成提示词 + 直接让 AI 精修
+  $("pgRunAi").addEventListener("click", async function () {
+    var p = buildPrompt();
+    if (!p) return;
+    $("pgOut").value = p;
+    renderPromptCheck();
+    if (!aiReady()) { toast("先配置 API Key（右上角「AI 设置」）"); openAiModal(); return; }
+    $("pgAiOutBox").style.display = "block";
+    $("pgAiOut").value = "AI 精修中，请稍候…";
+    $("pgAiStatus").textContent = "AI 精修中…";
+    $("pgRunAi").disabled = true;
+    try {
+      var r = await aiCall("你是资深 HR 和简历顾问，请按用户给出的精修要求执行。", p);
+      $("pgAiOut").value = r;
+      $("pgAiStatus").textContent = "AI 精修完成 ✓";
+    } catch (e) {
+      $("pgAiOut").value = "精修失败：" + e.message;
+      $("pgAiStatus").textContent = "精修失败";
+    } finally {
+      $("pgRunAi").disabled = false;
+    }
+  });
+  $("pgAiCopy").addEventListener("click", function () { copyText($("pgAiOut").value, "精修结果已复制"); });
+  ["pgJob", "resumeText", "pgStyle"].forEach(function (id) {
+    $(id).addEventListener("input", function () { if ($("pgOut").value.trim()) renderPromptCheck(); });
+  });
+
+  refreshAiStatus();
+}
+
+bind();
+bindAi();
+</script>
+</body>
+</html>
