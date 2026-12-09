@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>简历精修助手 · 本地诊断不上传</title>
+<meta name="description" content="简历精修助手：6 维体检打分、JD 匹配、AI 精修、面试题含答案、薪资谈判、批量诊断。简历本地处理不上传，支持 PDF/Word。">
+<meta property="og:title" content="简历精修助手 · 体检·匹配·精修·面试·谈薪">
+<meta property="og:description" content="免费简历体检：10 秒看你的简历能打几分，再让 AI 按目标岗位精修。">
+<meta property="og:type" content="website">
+<title>简历精修助手 · 体检·匹配·精修·面试 · 本地处理</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='16' fill='%2316382b'/%3E%3Cpath d='M20 18h24v6H20zM20 30h18v6H20zM20 42h12v6H20z' fill='%232e7d5b'/%3E%3Ccircle cx='44' cy='44' r='8' fill='%23d08536'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -18,7 +22,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f
 button { font-family: inherit; cursor: pointer; }
 input, textarea, select { font-family: inherit; }
 
-header { background: var(--card); border-bottom: 1px solid var(--line); }
+header { position: sticky; top: 0; z-index: 60; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .topbar { max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand svg { width: 32px; height: 32px; flex: none; }
@@ -32,7 +36,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 42px; }
 .tab { border: 1px solid var(--line); background: var(--card); color: var(--ink-2); border-radius: 999px; padding: 7px 16px; font-size: 13px; font-weight: 600; }
 .tab.active { background: var(--green-deep); color: #eef4ef; border-color: var(--green-deep); }
 
-.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: 0 1px 2px rgba(20,40,30,.04); margin-bottom: 14px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: 0 1px 2px rgba(20,40,30,.04); margin-bottom: 14px; scroll-margin-top: calc(var(--topbar-h, 58px) + 80px); }
 .panel.hidden { display: none; }
 .panel h2 { margin: 0 0 4px; font-size: 15px; font-weight: 800; }
 .panel .sub { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
@@ -169,11 +173,7 @@ footer.site-foot .foot-top { color: var(--muted-2); text-decoration: none; font-
 footer.site-foot .foot-top:hover { color: var(--green); }
 
 /* ===== 快速导航 / 吸顶 Tabs / 卡片可点 ===== */
-.quicknav { display: none; gap: 4px; }
-.quicknav button { border: 0; background: transparent; color: var(--muted-2); font-size: 13px; padding: 6px 12px; border-radius: 9px; font-weight: 600; }
-.quicknav button:hover { background: #eef4ee; color: var(--green); }
-@media (min-width: 860px) { .quicknav { display: flex; } }
-.tabs { position: sticky; top: 0; z-index: 50; background: rgba(244,245,244,.94); backdrop-filter: blur(10px); padding: 10px 0; margin: 0 0 12px; }
+.tabs { position: sticky; top: var(--topbar-h, 58px); z-index: 50; background: rgba(244,245,244,.94); backdrop-filter: blur(10px); padding: 10px 0; margin: 0 0 12px; }
 .fcard { cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s; }
 .fcard:hover { transform: translateY(-2px); border-color: #c9d8cd; box-shadow: 0 8px 22px rgba(20,60,40,.08); }
 .fcard b { transition: color .15s; }
@@ -184,6 +184,9 @@ footer.site-foot .foot-top:hover { color: var(--green); }
 
 /* ===== 移动端布局修复：Hero 换行、卡片下移、按钮全宽 ===== */
 .hero { flex-wrap: wrap; }
+@media (max-width: 1000px) {
+  .hero-right { width: 100%; display: flex; justify-content: center; }
+}
 @media (max-width: 760px) {
   .hero { flex-direction: column; align-items: flex-start; padding: 22px 18px; gap: 18px; }
   .hero-right { width: 100%; }
@@ -195,6 +198,48 @@ footer.site-foot .foot-top:hover { color: var(--green); }
   .hero-badge { font-size: 11px; padding: 4px 10px; }
   .topbar { padding: 10px 14px; gap: 10px; }
   .trust { font-size: 12px; }
+}
+.ivr { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); cursor: pointer; user-select: none; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+@media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+.mock-msgs { max-height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px; background: #f7f9f7; border: 1px solid var(--line); border-radius: 12px; }
+.mock-msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; }
+.mock-msg.ai { background: #fff; border: 1px solid var(--line); align-self: flex-start; }
+.mock-msg.me { background: #16382b; color: #fff; align-self: flex-end; }
+.mock-input-row { display: flex; gap: 8px; margin-top: 10px; align-items: flex-end; }
+.ivr input { accent-color: var(--green-bar); width: 15px; height: 15px; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbl th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.tbl td { padding: 8px 10px; border-bottom: 1px dashed #eceeec; color: var(--ink-3); line-height: 1.6; }
+#print-area { display: none; }
+.score-src { display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; color: var(--green); background: #eaf1ec; border-radius: 999px; padding: 2px 9px; margin-top: 4px; }
+.score-src.ai { color: #8a5a1d; background: #fdf3e3; }
+.tag-b { display: inline-flex; font-size: 10.5px; font-weight: 700; color: #8a5a1d; background: #fdf3e3; border-radius: 999px; padding: 2px 8px; margin-left: 6px; vertical-align: middle; }
+.svc-line { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+.svc-line a { color: var(--green); font-weight: 700; text-decoration: none; }
+.svc-line a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--green-bar); outline-offset: 2px; }
+.svc-table { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.svc-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line-soft); background: #fff; }
+.svc-row:last-child { border-bottom: 0; }
+.svc-row b { font-size: 13px; color: var(--ink-2); }
+.svc-row span { display: block; font-size: 12px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+.svc-row em { font-style: normal; font-size: 16px; font-weight: 800; color: var(--green); flex: none; }
+.modal { max-width: 460px; }
+@media (min-width: 640px) { .modal { max-width: 560px; } }
+footer.site-foot .foot-svc { color: var(--green); font-weight: 700; text-decoration: none; margin-top: 2px; }
+footer.site-foot .foot-svc:hover { text-decoration: underline; }
+@media (max-width: 760px) {
+  .brand p { display: none; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: none; }
+}
+@media (max-width: 480px) { .badge { display: none; } }
+@media print {
+  body * { visibility: hidden !important; }
+  #print-area, #print-area * { visibility: visible !important; }
+  #print-area { display: block !important; position: absolute; left: 0; top: 0; width: 100%; padding: 8mm; box-sizing: border-box; }
 }
 </style>
 </head>
@@ -210,17 +255,11 @@ footer.site-foot .foot-top:hover { color: var(--green); }
       </svg>
       <div>
         <h1>简历精修助手</h1>
-        <p>体检评分 · JD 匹配 · AI 精修提示词</p>
+        <p>体检 · 匹配 · 精修 · 面试 · 谈薪 · 批量</p>
       </div>
     </div>
-    <nav class="quicknav">
-      <button data-goto-tab="check">简历体检</button>
-      <button data-goto-tab="jd">JD 匹配</button>
-      <button data-goto-tab="prompt">AI 精修</button>
-      <button data-goto-tab="tpl">模板话术</button>
-    </nav>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-      <div class="badge"><i></i>默认纯本地处理 · 可选 AI 联网诊断</div>
+      <div class="badge"><i></i>本地处理优先 · AI 可选（联网）</div>
       <button class="btn btn-sm" id="aiSettingsBtn">AI 设置</button>
     </div>
   </div>
@@ -231,14 +270,16 @@ footer.site-foot .foot-top:hover { color: var(--green); }
   <section class="hero">
     <div class="hero-glow"></div>
     <div class="hero-left">
-      <div class="hero-badge">✓ 免费体检 · ✓ 本地处理不上传 · ✓ 手机电脑都能用</div>
+      <div class="hero-badge">✓ 免费体检 · ✓ 本地处理不上传 · ✓ 支持 PDF/Word</div>
       <h1>简历投了几十份，<br><span class="hl">连一个电话都没有？</span></h1>
-      <p class="hero-sub">先花 10 秒做个体检：6 个维度打分，找出拖后腿的地方；再让 AI 按目标岗位帮你改到"能投出去"。</p>
+      <p class="hero-sub">先花 10 秒做个体检，找出拖后腿的地方；再让 AI 按目标岗位精修简历、预测面试题、给谈薪方案，还能批量诊断多份简历——求职一条龙。</p>
       <div class="hero-actions">
         <button class="btn btn-primary btn-lg" data-goto="resume">免费开始体检 →</button>
+        <button class="btn btn-lg" id="heroDemoBtn">用示例体验</button>
         <button class="btn btn-lg" data-goto="tabs">看看功能</button>
       </div>
-      <div class="trust">🔒 简历不上传服务器 · 无需注册 · 支持 Word 直接上传</div>
+      <div class="trust">🔒 简历不上传服务器 · 无需注册 · 支持 PDF/Word 直接上传</div>
+      <div class="svc-line">需要我帮你改？<a href="#" class="svc-link">人工精修 9.9 元起 →</a></div>
     </div>
     <div class="hero-right">
       <div class="mock-card">
@@ -258,16 +299,20 @@ footer.site-foot .foot-top:hover { color: var(--green); }
     <div class="fcard" data-goto-tab="check"><div class="ficon">📋</div><b>简历体检 →</b><span>6 维度打分，10 秒出报告，问题清单+改进建议</span></div>
     <div class="fcard" data-goto-tab="jd"><div class="ficon">🎯</div><b>JD 匹配 →</b><span>对照目标岗位关键词，缺什么补什么，提高过筛率</span></div>
     <div class="fcard" data-goto-tab="prompt"><div class="ficon">🤖</div><b>AI 精修 →</b><span>一键生成精修版简历 + 每条修改说明，改哪条都有依据</span></div>
-    <div class="fcard" data-goto-tab="tpl"><div class="ficon">📚</div><b>模板话术 →</b><span>弱动词替换表、量化句式、STAR 法则，照着写就行</span></div>
+    <div class="fcard" data-goto-tab="interview"><div class="ficon">🎤</div><b>面试预判 →</b><span>AI 预测 HR 最可能问的问题 + 完整参考答案</span></div>
+    <div class="fcard" data-goto-tab="salary"><div class="ficon">💰</div><b>薪资谈判 →</b><span>期望薪资区间建议 + 谈薪话术 + 避坑提醒</span></div>
+    <div class="fcard" data-goto-tab="multi"><div class="ficon">🧭</div><b>多岗位定制 →</b><span>一份简历 × 多个岗位 = 多版定制简历</span></div>
+    <div class="fcard" data-goto-tab="batch"><div class="ficon">📊</div><b>批量诊断 →</b><span>多份简历一次评分 + 岗位匹配 + 导出 CSV（B 端适用）</span></div>
+    <div class="fcard" data-goto-tab="tpl"><div class="ficon">📚</div><b>话术模板 →</b><span>弱动词替换表、量化句式、STAR 法则，照着写就行</span></div>
   </section>
 
   <!-- 三步流程 -->
   <section class="how" id="how">
     <h2>三步，从 50 分到能投出去</h2>
     <div class="steps">
-      <div class="step"><i>1</i><b>粘贴或上传简历</b><span>Word / 文本都行，一份简历全局共用</span></div>
-      <div class="step"><i>2</i><b>体检 + JD 对照</b><span>看分数、找问题、对关键词</span></div>
-      <div class="step"><i>3</i><b>AI 精修 / 复制提示词</b><span>一键出精修版，或拿去给任意 AI 改</span></div>
+      <div class="step"><i>1</i><b>上传简历</b><span>PDF / Word / 文本，一份简历全局共用</span></div>
+      <div class="step"><i>2</i><b>填写目标岗位 JD</b><span>填一次，匹配、精修、面试都用它</span></div>
+      <div class="step"><i>3</i><b>体检 → 精修 → 面试 → 谈薪</b><span>体检报告、AI 精修、面试题含答案、谈薪方案一条龙</span></div>
     </div>
   </section>
 
@@ -275,22 +320,36 @@ footer.site-foot .foot-top:hover { color: var(--green); }
 
   <section class="panel" id="panel-resume">
     <h2>简历内容（全局共用）</h2>
-    <div class="sub">上传或粘贴一份简历，下面的体检、JD 匹配、AI 精修都用它——不用重复上传。简历仅保存在本机浏览器。</div>
+    <div class="sub">上传或粘贴一份简历（PDF / Word / 文本都行），下面的体检、JD 匹配、AI 精修都用它——不用重复上传。简历仅保存在本机浏览器。</div>
     <textarea id="resumeText" placeholder="把简历内容粘贴到这里（姓名、联系方式、教育、工作经历、项目、技能等）..." style="min-height:170px"></textarea>
     <div class="actions">
       <button class="btn" id="checkSample">载入示例</button>
       <button class="btn" id="checkClear">清空</button>
-      <label class="btn" style="border:1px solid var(--line);padding:8px 18px;cursor:pointer">上传 txt/md/docx
-        <input type="file" id="cvFile" accept=".txt,.md,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" hidden>
+      <label class="btn" style="border:1px solid var(--line);padding:8px 18px;cursor:pointer">上传 PDF/Word/文本
+        <input type="file" id="cvFile" accept=".txt,.md,.docx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" hidden>
       </label>
     </div>
   </section>
 
+  <section class="panel" id="panel-jdglobal">
+    <h2>目标岗位 JD（岗位描述 · 全局共用）</h2>
+    <div class="sub">填写一次，JD 匹配 / 面试预判 / 批量诊断都会用它；岗位多版本请用各自输入框。JD 也保存在本机浏览器。</div>
+    <textarea id="jdGlobal" placeholder="粘贴目标岗位的职责与任职要求..." style="min-height:110px"></textarea>
+    <div class="actions">
+      <button class="btn" id="jdSample">载入示例 JD</button>
+      <button class="btn" id="jdClear">清空 JD</button>
+    </div>
+  </section>
+
   <div class="tabs" id="tabs">
-    <button class="tab active" data-tab="check">简历体检</button>
+    <button class="tab active" data-tab="check">体检</button>
     <button class="tab" data-tab="jd">JD 匹配</button>
-    <button class="tab" data-tab="prompt">AI 精修提示词</button>
-    <button class="tab" data-tab="tpl">模板与话术</button>
+    <button class="tab" data-tab="prompt">AI 精修</button>
+    <button class="tab" data-tab="interview">面试预判</button>
+    <button class="tab" data-tab="salary">薪资谈判</button>
+    <button class="tab" data-tab="multi">多岗位定制</button>
+    <button class="tab" data-tab="batch">批量诊断</button>
+    <button class="tab" data-tab="tpl">话术模板</button>
   </div>
 
   <!-- 简历体检 -->
@@ -299,15 +358,20 @@ footer.site-foot .foot-top:hover { color: var(--green); }
     <div class="sub">对上方「简历内容」做体检评分——改完简历再点一次就会重新评估。</div>
     <div class="actions" style="margin-top:0">
       <button class="btn btn-primary" id="checkRun">开始体检</button>
+      <button class="btn" id="aiCheckBtn">🤖 AI 深度诊断</button>
+      <span class="copy-tip" id="aiCheckStatus">需要先配置 API Key（右上角「AI 设置」）</span>
     </div>
     <div id="checkResult" style="display:none;margin-top:16px">
       <div class="score-box">
         <div class="score-num" id="scoreNum">0<small> / 100</small></div>
         <div class="score-meta">
           <div class="score-label" id="scoreLabel"></div>
+          <span class="score-src" id="scoreSrc">规则版</span>
           <div class="score-desc" id="scoreDesc"></div>
         </div>
         <button class="btn btn-sm" id="copyReport">复制报告</button>
+        <button class="btn btn-sm" id="reportPdf">导出 PDF</button>
+        <button class="btn btn-sm" id="reportWord">导出 Word</button>
       </div>
       <div class="dims" id="dims"></div>
       <div class="list-box issues">
@@ -322,13 +386,9 @@ footer.site-foot .foot-top:hover { color: var(--green); }
         <h3>💡 改进建议</h3>
         <ul id="suggestList"></ul>
       </div>
-      <div class="actions" style="margin-top:4px">
-        <button class="btn btn-primary" id="aiCheckBtn">🤖 AI 深度诊断</button>
-        <span class="copy-tip" id="aiCheckStatus">需要先配置 API Key（右上角「AI 设置」）</span>
-      </div>
       <div class="out-box ai-out" id="aiCheckOut" style="display:none;margin-top:12px">
         <textarea id="aiCheckText" readonly placeholder="AI 诊断结果"></textarea>
-        <div class="copy-tip"><button class="btn btn-sm" id="aiCheckCopy">复制 AI 诊断</button></div>
+        <div class="copy-tip"><button class="btn btn-sm" id="aiCheckCopy">复制 AI 诊断</button> <button class="btn btn-sm" id="aiCheckPdf">导出 PDF</button> <button class="btn btn-sm" id="aiCheckWord">导出 Word</button></div>
       </div>
     </div>
   </section>
@@ -336,14 +396,13 @@ footer.site-foot .foot-top:hover { color: var(--green); }
   <!-- JD 匹配 -->
   <section class="panel hidden" id="panel-jd">
     <h2>JD 匹配</h2>
-    <div class="sub">粘贴简历和目标岗位 JD，看看关键词覆盖了多少、缺了哪些。</div>
-    <div class="field" style="margin-bottom:0">
-      <label>目标岗位 JD（简历取自上方「简历内容」，全局共用）</label>
-      <textarea id="jdText" placeholder="粘贴岗位职责、任职要求..." style="min-height:160px"></textarea>
-    </div>
+    <div class="sub">对上方「简历内容」和「目标岗位 JD」做关键词匹配——看看覆盖了多少、缺了哪些。</div>
+    <div class="copy-tip" style="margin-bottom:10px">简历取自上方「简历内容」，JD 取自上方「目标岗位 JD」（全局共用）。</div>
     <div class="actions">
       <button class="btn btn-primary" id="jdRun">开始匹配</button>
+      <button class="btn" id="aiJdBtn">🤖 AI 匹配分析</button>
       <button class="btn" id="jdSample">载入示例</button>
+      <span class="copy-tip" id="aiJdStatus">需要先配置 API Key（右上角「AI 设置」）</span>
     </div>
     <div id="jdResult" style="display:none;margin-top:16px">
       <div class="jd-stat">关键词覆盖率：<b id="jdCoverage">0%</b>（命中 <span id="jdHitNum">0</span> / <span id="jdTotalNum">0</span> 个关键词）</div>
@@ -356,20 +415,16 @@ footer.site-foot .foot-top:hover { color: var(--green); }
         <h3>❌ 缺失的关键词（建议补进简历）</h3>
         <div class="chips" id="jdMissChips"></div>
       </div>
-      <div class="actions" style="margin-top:4px">
-        <button class="btn btn-primary" id="aiJdBtn">🤖 AI 匹配分析</button>
-        <span class="copy-tip" id="aiJdStatus">需要先配置 API Key（右上角「AI 设置」）</span>
-      </div>
       <div class="out-box ai-out" id="aiJdOut" style="display:none;margin-top:12px">
         <textarea id="aiJdText" readonly placeholder="AI 匹配分析结果"></textarea>
-        <div class="copy-tip"><button class="btn btn-sm" id="aiJdCopy">复制 AI 分析</button></div>
+        <div class="copy-tip"><button class="btn btn-sm" id="aiJdCopy">复制 AI 分析</button> <button class="btn btn-sm" id="aiJdPdf">导出 PDF</button> <button class="btn btn-sm" id="aiJdWord">导出 Word</button></div>
       </div>
     </div>
   </section>
 
   <!-- AI 精修提示词 -->
   <section class="panel hidden" id="panel-prompt">
-    <h2>AI 精修提示词</h2>
+    <h2>AI 精修</h2>
     <div class="sub">生成一段"精修指令"复制给任意 AI 用；如果已配置 API Key（右上角「AI 设置」），可以直接点「生成并让 AI 精修」，一步拿到精修结果。</div>
     <div class="two-col">
       <div class="field"><label>目标岗位</label><input id="pgJob" placeholder="例：产品运营 / 前端开发 / 行政专员"></div>
@@ -395,7 +450,105 @@ footer.site-foot .foot-top:hover { color: var(--green); }
     </div>
     <div class="out-box ai-out" id="pgAiOutBox" style="display:none;margin-top:12px">
       <textarea id="pgAiOut" readonly placeholder="AI 精修结果"></textarea>
-      <div class="copy-tip"><button class="btn btn-sm" id="pgAiCopy">复制精修结果</button></div>
+      <div class="copy-tip"><button class="btn btn-sm" id="pgAiCopy">复制精修结果</button> <button class="btn btn-sm" id="pgAiPdf">导出 PDF</button> <button class="btn btn-sm" id="pgAiWord">导出 Word</button></div>
+    </div>
+  </section>
+
+  <!-- 面试预判 -->
+  <section class="panel hidden" id="panel-interview">
+    <h2>面试预判</h2>
+    <div class="sub">根据上方全局简历和目标岗位 JD，让 AI 按面试轮次预测常见问题，并给出参考答案。需要配置 API Key。</div>
+    <div class="field" style="margin-bottom:0">
+      <label>面试轮次（可多选，AI 按轮次分别出题）</label>
+      <div id="ivRounds" style="display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:6px">
+        <label class="ivr"><input type="checkbox" value="初面 · HR 筛选" checked> 初面 · HR 筛选</label>
+        <label class="ivr"><input type="checkbox" value="二面 · 业务/技术主管" checked> 二面 · 业务/技术主管</label>
+        <label class="ivr"><input type="checkbox" value="终面 · 部门负责人/高管" checked> 终面 · 部门负责人/高管</label>
+        <label class="ivr"><input type="checkbox" value="HR 终面 · 薪资与稳定性" checked> HR 终面 · 薪资与稳定性</label>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="ivRun">🎤 生成面试问题</button>
+      <button class="btn" id="mockStart">🎭 模拟面试</button>
+      <span class="copy-tip" id="ivStatus">需要先配置 API Key（右上角「AI 设置」）</span>
+    </div>
+    <div class="out-box ai-out" id="ivOut" style="display:none;margin-top:12px">
+      <textarea id="ivText" readonly placeholder="面试预判结果"></textarea>
+      <div class="copy-tip"><button class="btn btn-sm" id="ivCopy">复制结果</button> <button class="btn btn-sm" id="ivPdf">导出 PDF</button> <button class="btn btn-sm" id="ivWord">导出 Word</button></div>
+    </div>
+    <div id="mockWrap" style="display:none;margin-top:14px">
+      <div class="mock-msgs" id="mockMsgs"></div>
+      <div class="mock-input-row">
+        <textarea id="mockInput" placeholder="输入你的回答…（Enter 发送，Shift+Enter 换行）" style="min-height:60px;flex:1"></textarea>
+        <button class="btn btn-primary" id="mockSend">发送</button>
+      </div>
+      <div class="actions" style="margin-top:8px">
+        <button class="btn btn-sm" id="mockEnd">结束模拟</button>
+        <span class="copy-tip" id="mockStatus">共 5 轮问答</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 薪资谈判 -->
+  <section class="panel hidden" id="panel-salary">
+    <h2>薪资谈判</h2>
+    <div class="sub">根据上方全局简历、目标岗位和你的情况，AI 给出期望薪资区间建议 + 谈薪话术。需要配置 API Key。</div>
+    <div class="grid2">
+      <div class="field"><label>目标城市</label><input id="salCity" placeholder="如：杭州 / 深圳"></div>
+      <div class="field"><label>当前薪资（月薪，税前）</label><input id="salNow" placeholder="如：8000"></div>
+      <div class="field"><label>期望薪资（可选）</label><input id="salExpect" placeholder="如：12000"></div>
+      <div class="field"><label>已有 offer / 其他信息（可选）</label><input id="salInfo" placeholder="如：已拿到另一家 11K offer"></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="salRun">💰 生成谈薪方案</button>
+      <span class="copy-tip" id="salStatus">需要先配置 API Key（右上角「AI 设置」）</span>
+    </div>
+    <div class="out-box ai-out" id="salOut" style="display:none;margin-top:12px">
+      <textarea id="salText" readonly placeholder="谈薪方案"></textarea>
+      <div class="copy-tip"><button class="btn btn-sm" id="salCopy">复制结果</button> <button class="btn btn-sm" id="salPdf">导出 PDF</button> <button class="btn btn-sm" id="salWord">导出 Word</button></div>
+    </div>
+  </section>
+
+  <!-- 岗位定向多版本 -->
+  <section class="panel hidden" id="panel-multi">
+    <h2>多岗位定制</h2>
+    <div class="sub">一份简历 × 多个岗位 = 多版定制简历。每个岗位一个输入框（可添加/删除，最多 5 个），AI 会逐个生成对应版本。需要配置 API Key。</div>
+    <div class="field" style="margin-bottom:0">
+      <label>目标岗位（每个岗位一个输入框，最多 5 个）</label>
+      <div id="mvJobs"></div>
+      <button class="btn btn-sm" id="mvAdd" style="margin-top:8px">＋ 添加一个岗位</button>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="mvRun">生成多版本</button>
+      <span class="copy-tip" id="mvStatus">需要先配置 API Key（右上角「AI 设置」）</span>
+    </div>
+    <div id="mvList" style="margin-top:4px"></div>
+  </section>
+
+  <!-- 批量诊断 -->
+  <section class="panel hidden" id="panel-batch">
+    <h2>批量诊断 <span class="tag-b">B 端</span></h2>
+    <div class="sub">一次上传多份简历（PDF / Word / 文本），自动算简历分 + 岗位匹配分，可选 AI 逐份评估，导出 CSV——适合培训机构、猎头、HR 批量初筛。除 AI 评估外全部本地处理。</div>
+    <div class="actions" style="margin-top:0">
+      <label class="btn" style="border:1px solid var(--line);padding:8px 18px;cursor:pointer">选择多份简历
+        <input type="file" id="btFiles" accept=".txt,.md,.docx,.pdf,application/pdf,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden>
+      </label>
+      <button class="btn" id="btClear">清空</button>
+      <button class="btn btn-primary" id="btExport" disabled>导出 CSV</button>
+      <button class="btn" id="btRepPdf" disabled>导出报告 PDF</button>
+      <button class="btn" id="btRepWord" disabled>导出报告 Word</button>
+      <span class="copy-tip" id="btStatus">支持 PDF / Word / 文本</span>
+    </div>
+    <div class="copy-tip" style="margin-top:10px;margin-bottom:0">岗位匹配分与 AI 评估使用上方「目标岗位 JD」（全局共用）。</div>
+    <div class="actions" style="margin-top:10px">
+      <button class="btn btn-primary" id="btAi">🤖 AI 逐份评估</button>
+      <span class="copy-tip" id="btAiStatus">AI 评估按简历份数调用模型（费用按量，需先配置 API Key）</span>
+    </div>
+    <div id="btTableWrap" style="display:none;margin-top:14px;overflow-x:auto">
+      <table class="tbl">
+        <thead><tr><th>文件名</th><th>简历分</th><th>等级</th><th>岗位匹配</th><th>AI 匹配</th><th>问题 / AI 结论</th></tr></thead>
+        <tbody id="btBody"></tbody>
+      </table>
     </div>
   </section>
 
@@ -460,25 +613,62 @@ footer.site-foot .foot-top:hover { color: var(--green); }
     <h2>常见问题</h2>
     <details><summary>体检要花钱吗？要注册吗？</summary><p>免费，不用注册。体检、JD 匹配、模板话术全部本地免费；只有"AI 精修"需要你自己配置一个 DeepSeek API Key（按量付费，单次几分钱）。</p></details>
     <details><summary>我的简历会被上传吗？</summary><p>不会。所有处理都在你的浏览器里完成，简历只保存在你本机的浏览器存储里。AI 精修是你主动点按钮时才发送给模型接口，你可以选择不点。</p></details>
-    <details><summary>支持 Word / PDF 吗？</summary><p>支持 .txt / .md / .docx（Word 直接上传）。PDF 暂不支持自动解析，建议另存为 Word 或复制文字粘贴。</p></details>
+    <details><summary>支持 Word / PDF 吗？</summary><p>支持 PDF / Word（.docx）/ txt / md。扫描版或图片版 PDF 没有文字层，需要转成 Word 或复制文字粘贴。</p></details>
+    <details><summary>批量诊断适合谁用？</summary><p>适合培训机构、猎头、企业 HR 批量初筛：一次上传多份简历，自动算「简历分 + 岗位匹配分」，可导出 CSV。AI 逐份评估需配置 Key，按份数计费。</p></details>
+    <details><summary>AI 功能怎么收费？</summary><p>AI 功能使用你自己的 API Key（DeepSeek 等，按量付费），单次诊断通常几分钱；批量评估按简历份数累加。不使用 AI 时所有功能免费。</p></details>
     <details><summary>体检评分准吗？</summary><p>评分基于规则引擎（联系方式、结构、量化、动词、篇幅、格式），是"客观体检"不是"招聘结论"——分数低说明有明确可改的地方，照着建议改一定会变好。</p></details>
   </section>
 </main>
 
 <footer class="site-foot">
-  <div class="foot-line"><b>简历精修助手</b> · 体检评分 + JD 匹配 + AI 精修</div>
+  <div class="foot-line"><b>简历精修助手</b> · 体检 · 匹配 · 精修 · 面试 · 谈薪 · 批量诊断</div>
   <div class="foot-line">本地处理不上传 · 无需注册 · 手机可用</div>
+  <a class="foot-svc svc-link" href="#">人工精修服务（9.9 元起）</a>
   <a class="foot-top" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">回到顶部 ↑</a>
 </footer>
+
+<div class="overlay hidden" id="svcOverlay">
+  <div class="modal" style="max-width:520px">
+    <h3>人工精修服务</h3>
+    <div class="sub">工具免费自己用；需要我帮你改到能投，按下面价格（交付 Word + PDF）。</div>
+    <div class="svc-table">
+      <div class="svc-row"><div><b>体验款</b><span>体检报告 + 3 条修改建议</span></div><em>9.9</em></div>
+      <div class="svc-row"><div><b>应届款</b><span>体检 + 精修 1 版 + 逐条修改说明 + 改 2 轮</span></div><em>19.9</em></div>
+      <div class="svc-row"><div><b>社招款</b><span>应届款全部 + JD 匹配 + 面试题（含参考答案）</span></div><em>29.9</em></div>
+      <div class="svc-row"><div><b>尊享款</b><span>社招款全部 + 模拟面试 + 谈薪方案 + 3 岗位定制</span></div><em>49.9</em></div>
+      <div class="svc-row"><div><b>加急</b><span>2 小时内交付</span></div><em>+10</em></div>
+      <div class="svc-row"><div><b>B 端批量</b><span>批量诊断报告（CSV + 报告）</span></div><em>5-15/份</em></div>
+    </div>
+    <div class="copy-tip" style="margin-top:10px">找到我的方式：闲鱼搜索「简历精修」，拍下对应链接并备注岗位。</div>
+    <div class="modal-actions">
+      <button class="btn" id="svcClose">关闭</button>
+      <button class="btn btn-primary" id="svcCopy">复制「简历精修」</button>
+    </div>
+  </div>
+</div>
 
 <div class="overlay hidden" id="aiOverlay">
   <div class="modal">
     <h3>AI 设置（可选）</h3>
-    <div class="sub">填了 Key 才能用"AI 深度诊断"。Key 只保存在本机浏览器，不会上传到任何服务器；不填就用免费规则版。</div>
+    <div class="sub">填了 Key 才能使用 AI 功能（深度诊断 / 精修 / 面试预判 / 批量评估）。Key 只保存在本机浏览器，不会上传到任何服务器；不填就用免费规则版。</div>
     <div class="field"><label for="aiKey">API Key</label><input id="aiKey" type="password" placeholder="sk-..." autocomplete="off"></div>
     <div class="field"><label for="aiBase">接口地址（OpenAI 兼容）</label><input id="aiBase" placeholder="https://api.deepseek.com"></div>
-    <div class="field"><label for="aiModel">模型</label><input id="aiModel" placeholder="deepseek-chat"></div>
-    <div class="copy-tip" style="font-size:11.5px;color:var(--muted);line-height:1.7">没有 Key？到 platform.deepseek.com 注册创建（按量付费，单次诊断约几分钱）。任何 OpenAI 兼容接口都可以用。</div>
+    <div class="field"><label for="aiModelSelect">模型（可自动获取）</label>
+      <div style="display:flex;gap:8px">
+        <select id="aiModelSelect" style="flex:1;border:1px solid #d8ded9;border-radius:8px;padding:8px 11px;font-size:13px;background:#fff;color:var(--ink)">
+          <option value="">先点右侧「获取模型」拉取列表</option>
+        </select>
+        <button class="btn btn-sm" id="aiFetchModels">获取模型</button>
+      </div>
+      <input id="aiModel" placeholder="或手动输入模型名，如 deepseek-chat" style="margin-top:6px">
+    </div>
+    <div class="field"><label>连接测试</label>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button class="btn btn-sm" id="aiTest">测试连接</button>
+        <span id="aiTestResult" style="font-size:12px;color:var(--muted)">未测试</span>
+      </div>
+    </div>
+    <div class="copy-tip" style="font-size:11.5px;color:var(--muted);line-height:1.7">没有 Key？到 platform.deepseek.com 注册创建（按量付费，单次约几分钱）。任何 OpenAI 兼容接口都能用，多个模型会自动列出。</div>
     <div class="modal-actions">
       <button class="btn" id="aiClear">清除 Key</button>
       <div class="right">
@@ -559,6 +749,80 @@ async function readDocx(file) {
     for (let j = 0; j < ts.length; j++) lines.push(ts[j].textContent || "");
   }
   return lines.join("\n");
+}
+
+/* ================= PDF 解析（pdf.js，按需加载） ================= */
+let pdfjsPromise = null;
+function loadPdfJs() {
+  if (!pdfjsPromise) {
+    pdfjsPromise = import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs").then(function (lib) {
+      try {
+        lib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs";
+      } catch (e) { /* 旧版接口差异忽略 */ }
+      return lib;
+    });
+  }
+  return pdfjsPromise;
+}
+// 检测 PDF 提取结果是否像乱码（字体无 ToUnicode 映射时会提取出编码串，如 "d395ee9c...~~"）
+function looksGarbled(text) {
+  const compact = String(text || "").replace(/\s/g, "");
+  if (compact.length < 10) return false;
+  const cjk = (String(text).match(/[\u4e00-\u9fa5]/g) || []).length;
+  const cjkRatio = cjk / compact.length;
+  const longTokens = (String(text).match(/[A-Za-z0-9]{16,}/g) || []).length;
+  // 20 位以上「字母+数字混合」长串：几乎只出现在字体编码乱码里（正常英文单词不含数字）
+  const mixedLong = (String(text).match(/[A-Za-z0-9]{20,}/g) || []).filter(function (t) { return /[A-Za-z]/.test(t) && /[0-9]/.test(t); }).length;
+  const repeatedJunk = (String(text).match(/~~|@@|##|\{\\rtf/g) || []).length;
+  return mixedLong >= 1 || (longTokens >= 2 && cjkRatio < 0.1) || longTokens >= 4 || repeatedJunk >= 2;
+}
+
+async function readPdf(file) {
+  let lib;
+  try {
+    lib = await loadPdfJs();
+  } catch (e) {
+    throw new Error("PDF 解析组件加载失败（需要联网），请把简历另存为 Word 或复制文字粘贴");
+  }
+  let doc;
+  try {
+    var loadPromise = lib.getDocument({
+      data: new Uint8Array(await file.arrayBuffer()),
+      isEvalSupported: false,
+      useSystemFonts: true,
+      cMapUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/cmaps/",
+      cMapPacked: true,
+      standardFontDataUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/standard_fonts/",
+    }).promise;
+    doc = await Promise.race([
+      loadPromise,
+      new Promise(function (_, reject) { setTimeout(function () { reject(new Error("解析超时")); }, 25000); }),
+    ]);
+  } catch (e) {
+    throw new Error("PDF 解析失败（" + ((e && e.message) || "可能加密或损坏") + "），请转 Word 或复制文字粘贴");
+  }
+  const lines = [];
+  for (let p = 1; p <= doc.numPages; p++) {
+    const page = await doc.getPage(p);
+    const tc = await page.getTextContent();
+    let line = "";
+    (tc.items || []).forEach(function (it) {
+      if (it.str) line += it.str;
+      if (it.hasEOL) { if (line.trim()) lines.push(line); line = ""; }
+    });
+    if (line.trim()) lines.push(line);
+  }
+  try { await doc.destroy(); } catch (e) { /* 忽略 */ }
+  let text = lines.join("\n");
+  // NFKC 规范化：把康熙部首（如「⼯」）等兼容字符转回标准汉字，保证关键词匹配
+  try { text = text.normalize("NFKC"); } catch (e) { /* 忽略 */ }
+  if (text.replace(/\s/g, "").length < 10) {
+    throw new Error("这个 PDF 没有可读文字（可能是扫描/图片版），请转成 Word 或复制文字粘贴");
+  }
+  if (looksGarbled(text)) {
+    throw new Error("这个 PDF 提取出来是乱码（图片版或特殊字体 PDF），请另存为 Word（.docx）或复制文字粘贴");
+  }
+  return text;
 }
 
 /* ================= 简历体检 ================= */
@@ -655,6 +919,8 @@ function renderCheck(r) {
   else { label = "待提升"; desc = "问题较多，建议重点重写经历部分，按建议逐条改。"; }
   $("scoreLabel").textContent = label + " · " + r.total + " 分";
   $("scoreDesc").textContent = desc;
+  $("scoreSrc").textContent = "规则版";
+  $("scoreSrc").className = "score-src";
 
   const colors = ["#2e7d5b", "#2e7d5b", "#d08536", "#2e7d5b", "#8a938d", "#8a938d"];
   $("dims").innerHTML = r.dims.map((d, i) => {
@@ -749,12 +1015,22 @@ function buildPrompt() {
 
 /* ================= 事件 ================= */
 const RESUME_KEY = "resume.global";
+const JD_KEY = "resume.jdglobal";
 function saveResume() { try { localStorage.setItem(RESUME_KEY, $("resumeText").value); } catch (e) { /* 隐私模式忽略 */ } }
 function loadResume() { try { const v = localStorage.getItem(RESUME_KEY); if (v) $("resumeText").value = v; } catch (e) { /* 隐私模式忽略 */ } }
+function saveJd() { try { localStorage.setItem(JD_KEY, $("jdGlobal").value); } catch (e) { /* 隐私模式忽略 */ } }
+function loadJd() { try { const v = localStorage.getItem(JD_KEY); if (v) $("jdGlobal").value = v; } catch (e) { /* 隐私模式忽略 */ } }
 
 function bind() {
   $("resumeText").addEventListener("input", saveResume);
   loadResume();
+  loadJd();
+  function updateTopbarHeight() {
+    var tb = document.querySelector("header");
+    if (tb) document.documentElement.style.setProperty("--topbar-h", tb.offsetHeight + "px");
+  }
+  updateTopbarHeight();
+  window.addEventListener("resize", updateTopbarHeight);
 
   document.querySelectorAll("[data-goto]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -762,13 +1038,17 @@ function bind() {
       var el = t === "resume" ? $("panel-resume") : $("tabs");
       if (!el) return;
       el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (t === "resume" && $("resumeText") && !$("resumeText").value.trim()) {
+        toast("先粘贴简历内容，或点「用示例体验」");
+        setTimeout(function () { $("resumeText").focus(); }, 600);
+      }
       if (t === "resume" && $("resumeText")) setTimeout(function () { $("resumeText").focus(); }, 450);
     });
   });
 
   function switchTab(name, scroll) {
     document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x.dataset.tab === name));
-    ["check", "jd", "prompt", "tpl"].forEach((n) => {
+    ["check", "jd", "prompt", "interview", "salary", "multi", "batch", "tpl"].forEach((n) => {
       $("panel-" + n).classList.toggle("hidden", n !== name);
     });
     var el = $("panel-" + name);
@@ -784,6 +1064,13 @@ function bind() {
   });
 
   // 体检
+  document.querySelectorAll(".svc-link").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); $("svcOverlay").classList.remove("hidden"); });
+  });
+  $("svcClose").addEventListener("click", function () { $("svcOverlay").classList.add("hidden"); });
+  $("svcCopy").addEventListener("click", function () { copyText("简历精修", "已复制，去闲鱼搜索粘贴即可"); });
+  $("svcOverlay").addEventListener("click", function (e) { if (e.target === this) this.classList.add("hidden"); });
+
   $("checkRun").addEventListener("click", () => {
     const r = analyzeResume($("resumeText").value);
     if (!r.dims.length) { toast("先粘贴简历内容"); return; }
@@ -795,6 +1082,11 @@ function bind() {
     saveResume();
   });
   $("checkClear").addEventListener("click", () => { $("resumeText").value = ""; saveResume(); $("checkResult").style.display = "none"; });
+  $("heroDemoBtn").addEventListener("click", function () {
+    $("checkSample").click();
+    switchTab("check", true);
+    setTimeout(function () { $("checkRun").click(); toast("已用示例简历完成体检"); }, 450);
+  });
   $("cvFile").addEventListener("change", async (e) => {
     const f = e.target.files && e.target.files[0];
     if (!f) return;
@@ -809,7 +1101,11 @@ function bind() {
         saveResume();
         toast("已读入 Word 简历：" + f.name);
       } else if (name.endsWith(".pdf")) {
-        toast("暂不支持直接解析 PDF，请另存为 Word（.docx）或复制文字粘贴");
+        toast("正在解析 PDF（首次需加载组件，请稍候）…");
+        const text = await readPdf(f);
+        $("resumeText").value = text;
+        saveResume();
+        toast("已读入 PDF 简历：" + f.name);
       } else if (name.endsWith(".doc")) {
         toast("老版 .doc 不支持，请另存为 .docx 后上传");
       } else {
@@ -821,19 +1117,34 @@ function bind() {
       toast("读取失败：" + (err.message || err));
     }
   });
-  $("copyReport").addEventListener("click", () => {
+  function buildReportText() {
     const r = analyzeResume($("resumeText").value);
-    const txt = "【简历体检报告】\n得分：" + r.total + "/100\n\n" +
+    if (!r.dims.length) return "";
+    return "【简历体检报告】\n得分：" + r.total + "/100\n\n" +
       r.dims.map((d) => d.name + "：" + d.score + "/" + d.max + "（" + d.note + "）").join("\n") +
       "\n\n需要改进：\n" + r.problems.map((p, i) => (i + 1) + ". " + p).join("\n") +
       "\n\n改进建议：\n" + r.suggestions.map((s, i) => (i + 1) + ". " + s).join("\n");
+  }
+  $("copyReport").addEventListener("click", () => {
+    const txt = buildReportText();
+    if (!txt) { toast("先做一次体检"); return; }
     copyText(txt, "报告已复制");
+  });
+  $("reportPdf").addEventListener("click", () => {
+    const txt = buildReportText();
+    if (!txt) { toast("先做一次体检"); return; }
+    printText("简历体检报告", txt);
+  });
+  $("reportWord").addEventListener("click", () => {
+    const txt = buildReportText();
+    if (!txt) { toast("先做一次体检"); return; }
+    downloadDoc("简历体检报告", txt);
   });
 
   // JD 匹配
   $("jdRun").addEventListener("click", () => {
     const resume = $("resumeText").value;
-    const jd = $("jdText").value;
+    const jd = $("jdGlobal").value;
     if (!resume.trim() || !jd.trim()) { toast("简历和 JD 都要填"); return; }
     const m = jdMatch(resume, jd);
     $("jdResult").style.display = "block";
@@ -850,8 +1161,10 @@ function bind() {
       $("resumeText").value = "姓名：李四  电话：13912345678  邮箱：lisi2020@qq.com\n\n教育经历\n2018.09-2022.06 某某大学 工商管理 本科\n\n工作经历\n2022.07-2024.03 某某电商公司 负责店铺运营，参与活动策划\n2024.04-2024.12 某某广告公司 协助客户对接，帮助团队做新媒体\n\n技能\n熟悉 Office、PS、剪映";
       saveResume();
     }
-    $("jdText").value = "职位：产品运营。任职要求：1. 3 年以上互联网产品运营经验；2. 熟悉数据分析，熟练使用 SQL、Excel；3. 有用户增长、活动策划、社群运营经验者优先；4. 具备良好的沟通能力和抗压能力；5. 有新媒体运营经验加分。";
+    $("jdGlobal").value = "职位：产品运营。任职要求：1. 3 年以上互联网产品运营经验；2. 熟悉数据分析，熟练使用 SQL、Excel；3. 有用户增长、活动策划、社群运营经验者优先；4. 具备良好的沟通能力和抗压能力；5. 有新媒体运营经验加分。";
+    $("jdGlobal").dispatchEvent(new Event("input"));
   });
+  $("jdClear").addEventListener("click", function () { $("jdGlobal").value = ""; $("jdGlobal").dispatchEvent(new Event("input")); toast("已清空 JD"); });
 
   // 提示词
   $("pgRun").addEventListener("click", () => { const p = buildPrompt(); if (!p) return; $("pgOut").value = p; renderPromptCheck(); });
@@ -886,8 +1199,12 @@ const AI = {
 };
 function aiReady() { return !!AI.key; }
 function refreshAiStatus() {
-  const st = aiReady() ? "AI 已就绪，可直接深度诊断 ✓" : "需要先配置 API Key（右上角「AI 设置」）";
-  ["aiCheckStatus", "aiJdStatus", "pgAiStatus"].forEach(function (id) {
+  var testedModel = localStorage.getItem("resume.aiTested");
+  var tested = testedModel === (AI.model + "@" + AI.base.replace(/\/+$/, ""));
+  var st = aiReady()
+    ? ("AI 已就绪 · 模型 " + AI.model + (tested ? "（✓ 测试通过）" : "（未测试）"))
+    : "需要先配置 API Key（右上角「AI 设置」）";
+  ["aiCheckStatus", "aiJdStatus", "pgAiStatus", "ivStatus", "mvStatus", "salStatus"].forEach(function (id) {
     var el = $(id);
     if (el) el.textContent = st;
   });
@@ -896,10 +1213,21 @@ function openAiModal() {
   $("aiKey").value = AI.key;
   $("aiBase").value = AI.base;
   $("aiModel").value = AI.model;
+  var tested = localStorage.getItem("resume.aiTested");
+  $("aiTestResult").textContent = tested === (AI.model + "@" + AI.base.replace(/\/+$/, "")) ? "上次测试通过 ✓" : "未测试";
+  $("aiTestResult").style.color = tested === (AI.model + "@" + AI.base.replace(/\/+$/, "")) ? "var(--green)" : "var(--muted)";
   $("aiOverlay").classList.remove("hidden");
 }
-async function aiCall(system, user) {
+function ensureAiConsent() {
+  try { if (localStorage.getItem("resume.aiConsent") === "1") return true; } catch (e) { return true; }
+  var ok = window.confirm("AI 功能会把简历内容发送给模型服务（如 DeepSeek）用于分析，是否继续？\n（同意后不再提示）");
+  if (!ok) return false;
+  try { localStorage.setItem("resume.aiConsent", "1"); } catch (e) { /* 隐私模式忽略 */ }
+  return true;
+}
+async function aiCall(system, user, maxTokens) {
   if (!AI.key) throw new Error("请先在右上角「AI 设置」里填 API Key");
+  if (!ensureAiConsent()) throw new Error("已取消（未同意 AI 联网）");
   var ctrl = new AbortController();
   var timer = setTimeout(function () { ctrl.abort(); }, 120000);
   try {
@@ -913,7 +1241,7 @@ async function aiCall(system, user) {
           { role: "user", content: user },
         ],
         temperature: 0.7,
-        max_tokens: 2000,
+        max_tokens: maxTokens || 2000,
       }),
       signal: ctrl.signal,
     });
@@ -938,6 +1266,24 @@ async function aiCall(system, user) {
   }
 }
 
+async function aiChat(messages) {
+  if (!aiReady()) throw new Error("请先配置 API Key");
+  if (!ensureAiConsent()) throw new Error("已取消（未同意 AI 联网）");
+  const base = (AI.base || "https://api.deepseek.com").replace(/\/+$/, "");
+  const res = await fetch(base + "/chat/completions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + AI.key },
+    body: JSON.stringify({ model: AI.model || "deepseek-chat", messages: messages, max_tokens: 1500, temperature: 0.7 }),
+  });
+  if (!res.ok) {
+    if (res.status === 401 || res.status === 403) throw new Error("API Key 无效或没有权限（去 DeepSeek 控制台检查）");
+    throw new Error("请求失败：HTTP " + res.status);
+  }
+  const json = await res.json();
+  const text = json && json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content;
+  if (!text) throw new Error("模型没有返回内容");
+  return text.trim();
+}
 function bindAi() {
   $("aiSettingsBtn").addEventListener("click", openAiModal);
   $("aiCancel").addEventListener("click", function () { $("aiOverlay").classList.add("hidden"); });
@@ -945,16 +1291,91 @@ function bindAi() {
   $("aiSave").addEventListener("click", function () {
     var k = $("aiKey").value.trim();
     if (!k) { toast("请输入 API Key"); return; }
-    AI.key = k;
-    AI.base = $("aiBase").value.trim() || "https://api.deepseek.com";
-    AI.model = $("aiModel").value.trim() || "deepseek-chat";
+    var base = $("aiBase").value.trim() || "https://api.deepseek.com";
+    var model = ($("aiModel").value.trim() || "deepseek-chat");
+    var changed = (k !== AI.key) || (base.replace(/\/+$/, "") !== AI.base.replace(/\/+$/, "")) || (model !== AI.model);
+    AI.key = k; AI.base = base; AI.model = model;
     localStorage.setItem("resume.aiKey", AI.key);
     localStorage.setItem("resume.aiBase", AI.base);
     localStorage.setItem("resume.aiModel", AI.model);
+    if (changed) localStorage.removeItem("resume.aiTested");
     refreshAiStatus();
     $("aiOverlay").classList.add("hidden");
     toast("AI 设置已保存（仅存本机）");
   });
+  $("aiFetchModels").addEventListener("click", async function () {
+    var base = ($("aiBase").value.trim() || "https://api.deepseek.com").replace(/\/+$/, "");
+    var key = $("aiKey").value.trim() || AI.key;
+    if (!key) { toast("先填 API Key"); return; }
+    var sel = $("aiModelSelect");
+    sel.innerHTML = "<option value=''>获取中…</option>";
+    try {
+      var res = await fetch(base + "/models", { headers: { "Authorization": "Bearer " + key } });
+      if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? "Key 无效" : "HTTP " + res.status);
+      var json = await res.json();
+      var ids = ((json && json.data) || []).map(function (m) { return m.id; }).filter(Boolean);
+      if (!ids.length) throw new Error("接口没有返回模型列表");
+      ids.sort();
+      sel.innerHTML = "";
+      ids.forEach(function (id) {
+        var o = document.createElement("option");
+        o.value = id; o.textContent = id;
+        sel.appendChild(o);
+      });
+      var prefer = $("aiModel").value.trim() || AI.model;
+      if (ids.indexOf(prefer) >= 0) { sel.value = prefer; }
+      $("aiModel").value = sel.value;
+      toast("获取到 " + ids.length + " 个模型，选一个即可");
+    } catch (e) {
+      sel.innerHTML = "<option value=''>获取失败：" + String(e.message || e).slice(0, 30) + "</option>";
+      toast("获取模型失败：" + (e.message || e));
+    }
+  });
+  $("aiModelSelect").addEventListener("change", function () {
+    if ($("aiModelSelect").value) $("aiModel").value = $("aiModelSelect").value;
+  });
+  $("aiTest").addEventListener("click", async function () {
+    var base = ($("aiBase").value.trim() || "https://api.deepseek.com").replace(/\/+$/, "");
+    var key = $("aiKey").value.trim() || AI.key;
+    var model = $("aiModel").value.trim() || AI.model || "deepseek-chat";
+    var out = $("aiTestResult");
+    if (!key) { toast("先填 API Key"); return; }
+    out.textContent = "测试中…";
+    out.style.color = "var(--muted-2)";
+    var ok = false;
+    var info = "";
+    try {
+      try {
+        var r1 = await fetch(base + "/models", { headers: { "Authorization": "Bearer " + key } });
+        if (r1.ok) {
+          var j1 = await r1.json();
+          var n = (j1 && j1.data ? j1.data.length : 0);
+          ok = true; info = "连接成功 · 共 " + n + " 个模型";
+        }
+      } catch (e) { /* /models 不可用则用 chat 兜底 */ }
+      if (!ok) {
+        var r2 = await fetch(base + "/chat/completions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+          body: JSON.stringify({ model: model, messages: [{ role: "user", content: "ping" }], max_tokens: 5 }),
+        });
+        if (!r2.ok) throw new Error(r2.status === 401 || r2.status === 403 ? "Key 无效" : "HTTP " + r2.status);
+        ok = true; info = "连接成功 · 模型 " + model;
+      }
+      out.textContent = "✓ " + info;
+      out.style.color = "var(--green)";
+      localStorage.setItem("resume.aiTested", model + "@" + base);
+      refreshAiStatus();
+      toast("连接测试通过 ✓");
+    } catch (e) {
+      out.textContent = "✗ " + (e.message || "测试失败");
+      out.style.color = "var(--red)";
+      localStorage.removeItem("resume.aiTested");
+      refreshAiStatus();
+      toast("连接测试失败");
+    }
+  });
+
   $("aiClear").addEventListener("click", function () {
     AI.key = "";
     localStorage.removeItem("resume.aiKey");
@@ -962,20 +1383,91 @@ function bindAi() {
     toast("已清除 API Key");
   });
 
+  // ---- AI 结构化诊断辅助 ----
+  function parseAiJson(text) {
+    var t = String(text || "").trim();
+    t = t.replace(/^```[a-zA-Z]*\s*\n?/, "").replace(/\n?```\s*$/, "").trim();
+    var start = t.indexOf("{");
+    if (start < 0) return null;
+    var depth = 0, inStr = false, esc = false, end = -1;
+    for (var i = start; i < t.length; i++) {
+      var c = t[i];
+      if (inStr) {
+        if (esc) esc = false;
+        else if (c === "\\") esc = true;
+        else if (c === '"') inStr = false;
+      } else {
+        if (c === '"') inStr = true;
+        else if (c === "{") depth++;
+        else if (c === "}") { depth--; if (depth === 0) { end = i; break; } }
+      }
+    }
+    if (end < 0) return null;
+    try { return JSON.parse(t.slice(start, end + 1)); } catch (e) { return null; }
+  }
+  function aiReportText(o) {
+    var lines = ["【AI 简历诊断】", "得分：" + (o.score != null ? o.score : "?") + "/100 " + (o.level || "")];
+    if (o.summary) lines.push("", "总结：" + o.summary);
+    if (Array.isArray(o.dims) && o.dims.length) {
+      lines.push("", "分维度：");
+      o.dims.forEach(function (d) { lines.push("- " + (d.name || "") + "：" + (d.score != null ? d.score : "?") + (d.max ? "/" + d.max : "") + (d.note ? "（" + d.note + "）" : "")); });
+    }
+    if (Array.isArray(o.problems) && o.problems.length) { lines.push("", "需要改进："); o.problems.forEach(function (p, i) { lines.push((i + 1) + ". " + p); }); }
+    if (Array.isArray(o.suggestions) && o.suggestions.length) { lines.push("", "改进建议："); o.suggestions.forEach(function (s, i) { lines.push((i + 1) + ". " + s); }); }
+    return lines.join("\n");
+  }
+  function renderAiPreview(o) {
+    var score = Math.max(0, Math.min(100, Math.round(Number(o.score) || 0)));
+    $("scoreNum").innerHTML = score + "<small> / 100</small>";
+    var lvl = String(o.level || "").trim() || (score >= 85 ? "优秀" : score >= 70 ? "良好" : score >= 50 ? "一般" : "待提升");
+    $("scoreLabel").textContent = lvl + " · " + score + " 分（AI 诊断）";
+    $("scoreDesc").textContent = String(o.summary || "").trim() || "AI 已完成深度诊断，详见下方与文本框。";
+    var dims = Array.isArray(o.dims) ? o.dims : [];
+    $("dims").innerHTML = dims.map(function (d) {
+      var max = Number(d.max) > 0 ? Number(d.max) : 20;
+      var sc = Math.max(0, Math.min(max, Number(d.score) || 0));
+      var pct = Math.round(sc / max * 100);
+      return "<div class='dim'><div class='dim-top'><span>" + escHtml(d.name || "") + "</span><span>" + sc + " / " + max + "</span></div>" +
+        "<div class='dim-bar'><i style='width:" + pct + "%'></i></div>" +
+        "<div class='dim-note'>" + escHtml(d.note || "") + "</div></div>";
+    }).join("");
+    var ul = function (arr) {
+      return (Array.isArray(arr) && arr.length)
+        ? arr.map(function (x) { return "<li>" + escHtml(String(x)) + "</li>"; }).join("")
+        : "<li>暂无</li>";
+    };
+    $("problemList").innerHTML = ul(o.problems);
+    $("goodList").innerHTML = ul(o.goods);
+    $("suggestList").innerHTML = ul(o.suggestions);
+  }
+
   $("aiCheckBtn").addEventListener("click", async function () {
     var resume = $("resumeText").value.trim();
     if (!resume) { toast("先粘贴简历内容"); return; }
     if (!aiReady()) { openAiModal(); return; }
-    $("aiCheckStatus").textContent = "AI 诊断中，请稍候…";
+    $("checkResult").style.display = "block";
+    $("aiCheckStatus").textContent = "AI 诊断中（约 10-30 秒）…";
     $("aiCheckOut").style.display = "block";
     $("aiCheckText").value = "AI 诊断中…";
     try {
-      var r = await aiCall(
-        "你是一位资深 HR 和简历顾问。请用中文对这份简历做深度诊断，输出：\n1. 总体评分（0-100，说明理由）\n2. 分维度点评：个人信息、教育与经历、量化成果、动词表达、篇幅格式\n3. 最关键的 3 个问题（按严重程度排序）\n4. 具体改写示例：挑 1-2 条经历给「原文 → 改写后」对比\n5. 一句话总结建议",
+      var raw = await aiCall(
+        "你是资深 HR 和简历顾问。请对简历做深度诊断，且【只输出一个 JSON 对象】，不要输出任何其他文字或代码块。JSON 结构：{\"score\": 0-100 的整数, \"level\": \"优秀|良好|一般|待提升\", \"summary\": \"一句话总结（不超过 40 字）\", \"dims\": [{\"name\": \"维度名\", \"score\": 0-20 的整数, \"max\": 20, \"note\": \"一句点评\"}], \"problems\": [\"问题1\", \"问题2\", ...], \"suggestions\": [\"具体可执行的改进建议1\", ...], \"goods\": [\"做得好的一点\", ...]}。要求：dims 给 5-6 个维度（个人信息、经历内容、量化成果、动词表达、篇幅格式等）；problems 3-5 条按严重程度排序；suggestions 4-6 条；goods 1-3 条。",
         resume
       );
-      $("aiCheckText").value = r;
-      $("aiCheckStatus").textContent = "AI 诊断完成 ✓";
+      var o = parseAiJson(raw);
+      if (o && (typeof o.score !== "undefined" || Array.isArray(o.dims))) {
+        renderAiPreview(o);
+        $("aiCheckText").value = aiReportText(o);
+        $("scoreSrc").textContent = "AI 版";
+        $("scoreSrc").className = "score-src ai";
+        $("aiCheckStatus").textContent = "AI 诊断完成（已更新上方评分）✓";
+        toast("AI 诊断完成，评分预览已更新");
+        $("checkResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } else {
+        $("aiCheckText").value = raw;
+        $("aiCheckStatus").textContent = "AI 诊断完成（文本格式，未解析）";
+        toast("AI 返回格式未能解析，已按文本显示");
+      }
     } catch (e) {
       $("aiCheckText").value = "诊断失败：" + e.message;
       $("aiCheckStatus").textContent = "诊断失败";
@@ -984,10 +1476,11 @@ function bindAi() {
 
   $("aiJdBtn").addEventListener("click", async function () {
     var resume = $("resumeText").value.trim();
-    var jd = $("jdText").value.trim();
+    var jd = $("jdGlobal").value.trim();
     if (!resume || !jd) { toast("简历和 JD 都要填"); return; }
     if (!aiReady()) { openAiModal(); return; }
-    $("aiJdStatus").textContent = "AI 分析中，请稍候…";
+    $("jdResult").style.display = "block";
+    $("aiJdStatus").textContent = "AI 分析中（约 10-30 秒）…";
     $("aiJdOut").style.display = "block";
     $("aiJdText").value = "AI 分析中…";
     try {
@@ -1031,6 +1524,380 @@ function bindAi() {
   $("pgAiCopy").addEventListener("click", function () { copyText($("pgAiOut").value, "精修结果已复制"); });
   ["pgJob", "resumeText", "pgStyle"].forEach(function (id) {
     $(id).addEventListener("input", function () { if ($("pgOut").value.trim()) renderPromptCheck(); });
+  });
+
+  // ===== 导出工具（PDF 打印 / Word 下载） =====
+  function escHtml(t) { return String(t).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  function printText(title, text) {
+    var old = document.getElementById("print-area");
+    if (old) old.remove();
+    var div = document.createElement("div");
+    div.id = "print-area";
+    div.innerHTML = "<h2 style='font-size:18px'>" + escHtml(title) + "</h2><div style='white-space:pre-wrap;font-size:13px;line-height:1.8'>" + escHtml(text) + "</div>";
+    document.body.appendChild(div);
+    window.print();
+  }
+  function downloadDoc(title, text) {
+    var html = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>" + escHtml(title) + "</title></head><body style='font-family:宋体;font-size:13px'><h2>" + escHtml(title) + "</h2><div style='white-space:pre-wrap;line-height:1.8'>" + escHtml(text) + "</div></body></html>";
+    var blob = new Blob(["\ufeff", html], { type: "application/msword" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = title.replace(/[\\/:*?"<>|]/g, "_") + ".doc";
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+  }
+
+  // 各结果区的导出按钮
+  $("aiCheckPdf").addEventListener("click", function () { if (!$("aiCheckText").value) { toast("先做 AI 诊断"); return; } printText("AI 简历诊断", $("aiCheckText").value); });
+  $("aiCheckWord").addEventListener("click", function () { if (!$("aiCheckText").value) { toast("先做 AI 诊断"); return; } downloadDoc("AI 简历诊断", $("aiCheckText").value); });
+  $("aiJdPdf").addEventListener("click", function () { if (!$("aiJdText").value) { toast("先生成 AI 分析"); return; } printText("AI 匹配分析", $("aiJdText").value); });
+  $("aiJdWord").addEventListener("click", function () { if (!$("aiJdText").value) { toast("先生成 AI 分析"); return; } downloadDoc("AI 匹配分析", $("aiJdText").value); });
+  $("pgAiPdf").addEventListener("click", function () { if (!$("pgAiOut").value) { toast("先生成精修"); return; } printText("AI 精修简历", $("pgAiOut").value); });
+  $("pgAiWord").addEventListener("click", function () { if (!$("pgAiOut").value) { toast("先生成精修"); return; } downloadDoc("AI 精修简历", $("pgAiOut").value); });
+
+  // ===== 面试预判 =====
+  $("ivRun").addEventListener("click", async function () {
+    var resume = $("resumeText").value.trim();
+    var jd = $("jdGlobal").value.trim();
+    var rounds = Array.from(document.querySelectorAll("#ivRounds input:checked")).map(function (x) { return x.value; });
+    if (!resume) { toast("先填上方「简历内容」"); return; }
+    if (!jd) { toast("先填上方「目标岗位 JD」"); return; }
+    if (!rounds.length) { toast("至少选一个面试轮次"); return; }
+    if (!aiReady()) { openAiModal(); return; }
+    $("ivOut").style.display = "block";
+    $("ivText").value = "生成中（约 10-30 秒）…";
+    $("ivStatus").textContent = "生成中（约 10-30 秒）…";
+    $("ivRun").disabled = true;
+    try {
+      var sys = "你是资深面试官和招聘顾问。请根据候选人的简历和目标岗位 JD，按以下面试轮次分别预测最可能被问到的问题，并逐题给出完整参考答案：\n" +
+        "轮次：" + rounds.join(" / ") + "\n\n" +
+        "要求：\n1. 每个轮次出 4-5 个问题（技术/业务轮次加入专业问题，HR 轮次侧重动机/稳定性/薪资）\n2. 每题按以下格式输出：\n【问题】……\n考察点：一句话\n参考回答：一段完整的示例答案（第一人称、结合简历经历、3-5 句，可直接改用）\n思路提示：1-2 句（如 STAR 结构）\n3. 最后给 2 个该岗位的高频陷阱题及应对建议";
+      var user = "【简历】\n" + resume + "\n\n【JD】\n" + jd;
+      var r = await aiCall(sys, user, 3200);
+      $("ivText").value = r;
+      $("ivStatus").textContent = "已生成 ✓";
+    } catch (e) {
+      $("ivText").value = "生成失败：" + e.message;
+      $("ivStatus").textContent = "生成失败";
+    } finally { $("ivRun").disabled = false; }
+  });
+  $("ivCopy").addEventListener("click", function () { copyText($("ivText").value, "面试预判已复制"); });
+  $("ivPdf").addEventListener("click", function () { if ($("ivText").value) printText("面试预判", $("ivText").value); });
+  $("ivWord").addEventListener("click", function () { if ($("ivText").value) downloadDoc("面试预判", $("ivText").value); });
+
+  // ===== 模拟面试（多轮追问） =====
+  var mockMsgs = [], mockRound = 0, mockActive = false;
+  function mockRender() {
+    var box = $("mockMsgs");
+    box.innerHTML = "";
+    mockMsgs.forEach(function (m) {
+      if (m.role === "system") return;
+      var div = document.createElement("div");
+      div.className = "mock-msg " + (m.role === "user" ? "me" : "ai");
+      div.textContent = m.content;
+      box.appendChild(div);
+    });
+    box.scrollTop = box.scrollHeight;
+  }
+  $("mockStart").addEventListener("click", async function () {
+    var resume = $("resumeText").value.trim();
+    var jd = $("jdGlobal").value.trim();
+    var rounds = Array.from(document.querySelectorAll("#ivRounds input:checked")).map(function (x) { return x.value; });
+    if (!resume) { toast("先填上方「简历内容」"); return; }
+    if (!jd) { toast("先填上方「目标岗位 JD」"); return; }
+    if (!aiReady()) { openAiModal(); return; }
+    var round = rounds[0] || "综合面试";
+    mockActive = true; mockRound = 0;
+    mockMsgs = [{ role: "system", content: "你是一位资深面试官，正在为候选人模拟「" + round + "」。规则：1) 先简短自我介绍并问第一个问题；2) 每次只问一个问题；3) 对候选人回答先给 1-2 句点评，再问下一问；4) 共 5 轮问答；5) 第 5 轮回答后给出整体评价（优点/不足/改进建议）。语气专业友好，用中文。\n\n【简历】\n" + resume + "\n\n【JD】\n" + jd }];
+    $("mockWrap").style.display = "block";
+    $("mockMsgs").innerHTML = "";
+    $("mockSend").disabled = true;
+    $("mockStatus").textContent = "面试官准备中…";
+    try {
+      var first = await aiChat(mockMsgs);
+      mockMsgs.push({ role: "assistant", content: first });
+      mockRender();
+      $("mockStatus").textContent = "第 1 轮 · 请回答面试官的问题";
+    } catch (e) {
+      $("mockStatus").textContent = "启动失败：" + e.message;
+      mockActive = false;
+    }
+    $("mockSend").disabled = false;
+    $("mockInput").focus();
+  });
+  async function mockSendMsg() {
+    if (!mockActive) return;
+    var v = $("mockInput").value.trim();
+    if (!v) return;
+    $("mockInput").value = "";
+    mockMsgs.push({ role: "user", content: v });
+    mockRender();
+    mockRound++;
+    $("mockSend").disabled = true;
+    if (mockRound >= 5) {
+      $("mockStatus").textContent = "面试官评价中…";
+      mockMsgs.push({ role: "user", content: "这是第 5 轮回答。请对刚才整个面试表现给出整体评价（优点 / 不足 / 改进建议），然后结束模拟。" });
+    } else {
+      $("mockStatus").textContent = "面试官思考中…";
+    }
+    try {
+      var reply = await aiChat(mockMsgs);
+      mockMsgs.push({ role: "assistant", content: reply });
+      mockRender();
+      if (mockRound >= 5) {
+        mockActive = false;
+        $("mockStatus").textContent = "模拟结束 · 已给出整体评价";
+      } else {
+        $("mockStatus").textContent = "第 " + (mockRound + 1) + " 轮 · 请继续回答";
+      }
+    } catch (e) {
+      $("mockStatus").textContent = "请求失败：" + e.message;
+    }
+    $("mockSend").disabled = false;
+    $("mockInput").focus();
+  }
+  $("mockSend").addEventListener("click", mockSendMsg);
+  $("mockInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); mockSendMsg(); }
+  });
+  $("mockEnd").addEventListener("click", function () { mockActive = false; $("mockStatus").textContent = "已结束模拟"; });
+
+  // ===== 薪资谈判 =====
+  $("salRun").addEventListener("click", async function () {
+    var resume = $("resumeText").value.trim();
+    var jd = $("jdGlobal").value.trim();
+    if (!resume) { toast("先填上方「简历内容」"); return; }
+    if (!jd) { toast("先填上方「目标岗位 JD」"); return; }
+    if (!aiReady()) { openAiModal(); return; }
+    $("salOut").style.display = "block";
+    $("salText").value = "生成中（约 10-30 秒）…";
+    $("salStatus").textContent = "生成中（约 10-30 秒）…";
+    $("salRun").disabled = true;
+    try {
+      var sys = "你是资深薪酬顾问。根据候选人的简历、目标岗位和城市，用中文给出谈薪方案：\n1. 期望薪资区间建议（保守 / 目标 / 理想三档，月薪税前，每档给一句依据）\n2. 谈薪话术（3 个场景：HR 问期望薪资时、被压价/要求涨幅时、拿到 offer 后谈判时）\n3. 3 条避坑提醒（如不要先报底牌、涨幅参考范围、谈总包不只看月薪）";
+      var user = "【简历】\n" + resume + "\n\n【JD】\n" + jd +
+        "\n\n【城市】" + ($("salCity").value.trim() || "未填") +
+        "\n【当前薪资】" + ($("salNow").value.trim() || "未填") +
+        "\n【期望薪资】" + ($("salExpect").value.trim() || "未填") +
+        "\n【其他】" + ($("salInfo").value.trim() || "无");
+      var r = await aiCall(sys, user);
+      $("salText").value = r;
+      $("salStatus").textContent = "已生成 ✓";
+    } catch (e) {
+      $("salText").value = "生成失败：" + e.message;
+      $("salStatus").textContent = "生成失败";
+    } finally { $("salRun").disabled = false; }
+  });
+  $("salCopy").addEventListener("click", function () { copyText($("salText").value, "谈薪方案已复制"); });
+  $("salPdf").addEventListener("click", function () { if ($("salText").value) printText("薪资谈判方案", $("salText").value); });
+  $("salWord").addEventListener("click", function () { if ($("salText").value) downloadDoc("薪资谈判方案", $("salText").value); });
+
+  // ===== 岗位定向多版本 =====
+  function addMvJobInput() {
+    var wrap = $("mvJobs");
+    if (wrap.children.length >= 5) { toast("最多 5 个岗位"); return; }
+    var row = document.createElement("div");
+    row.style.cssText = "display:flex;gap:8px;align-items:flex-start;margin-top:8px";
+    var ta = document.createElement("textarea");
+    ta.placeholder = "岗位 " + (wrap.children.length + 1) + " 的 JD / 岗位描述";
+    ta.style.cssText = "flex:1;min-height:70px;border:1px solid #d8ded9;border-radius:8px;padding:8px 11px;font-size:13px;line-height:1.6;outline:none;resize:vertical;color:var(--ink);background:#fff";
+    var del = document.createElement("button");
+    del.className = "btn btn-sm";
+    del.textContent = "删除";
+    del.addEventListener("click", function () {
+      if (wrap.children.length > 1) row.remove();
+      else toast("至少保留一个岗位");
+    });
+    row.appendChild(ta);
+    row.appendChild(del);
+    wrap.appendChild(row);
+  }
+  $("mvAdd").addEventListener("click", addMvJobInput);
+  addMvJobInput();
+
+  $("mvRun").addEventListener("click", async function () {
+    var resume = $("resumeText").value.trim();
+    var jds = Array.from(document.querySelectorAll("#mvJobs textarea")).map(function (t) { return t.value.trim(); }).filter(Boolean);
+    if (!resume) { toast("先填上方「简历内容」"); return; }
+    if (!jds.length) { toast("至少填一个岗位"); return; }
+    if (jds.length > 5) { toast("一次最多 5 个岗位（控制成本）"); return; }
+    if (!aiReady()) { openAiModal(); return; }
+    var list = $("mvList");
+    list.innerHTML = "";
+    $("mvRun").disabled = true;
+    for (var i = 0; i < jds.length; i++) {
+      var jd = jds[i];
+      var card = document.createElement("div");
+      card.className = "out-box ai-out";
+      card.style.cssText = "display:block;margin-top:12px";
+      var head = document.createElement("div");
+      head.style.cssText = "font-size:12.5px;color:var(--ink-2);font-weight:700;margin-bottom:6px";
+      head.textContent = "岗位 " + (i + 1) + "：" + (jd.slice(0, 40) + (jd.length > 40 ? "…" : ""));
+      card.appendChild(head);
+      var ta = document.createElement("textarea");
+      ta.readOnly = true;
+      ta.style.minHeight = "150px";
+      ta.placeholder = "生成中…";
+      card.appendChild(ta);
+      var tip = document.createElement("div");
+      tip.className = "copy-tip";
+      var b1 = document.createElement("button"); b1.className = "btn btn-sm"; b1.textContent = "复制";
+      var b2 = document.createElement("button"); b2.className = "btn btn-sm"; b2.textContent = "导出 Word";
+      tip.appendChild(b1); tip.appendChild(b2);
+      card.appendChild(tip);
+      list.appendChild(card);
+      (function (taEl, i2) {
+        b1.addEventListener("click", function () { copyText(taEl.value, "已复制"); });
+        b2.addEventListener("click", function () { downloadDoc("岗位定制简历_" + (i2 + 1), taEl.value); });
+      })(ta, i);
+      try {
+        var r = await aiCall("你是资深 HR 和简历顾问。请针对以下岗位 JD 精修这份简历：保留真实信息、每条经历量化、突出与岗位匹配的关键词、篇幅 1-2 页，输出精修后的简历全文。", "【岗位 JD】\n" + jd + "\n\n【简历】\n" + resume);
+        ta.value = r;
+      } catch (e) { ta.value = "生成失败：" + e.message; }
+      $("mvStatus").textContent = "进度 " + (i + 1) + "/" + jds.length;
+    }
+    $("mvStatus").textContent = "完成 ✓";
+    $("mvRun").disabled = false;
+  });
+
+  // ===== 批量诊断（B 端） =====
+  var btData = [];
+  function gradeOf(t) { return t >= 85 ? "优秀" : t >= 70 ? "良好" : t >= 50 ? "一般" : "待提升"; }
+  function btMatchOf(text) {
+    var jd = $("jdGlobal").value.trim();
+    if (!jd) return null;
+    var m = jdMatch(text, jd);
+    return m.keys.length ? m.coverage : null;
+  }
+  function renderBt() {
+    var wrap = $("btTableWrap"), tb = $("btBody");
+    tb.innerHTML = "";
+    btData.forEach(function (d) {
+      var tr = document.createElement("tr");
+      var mt = (d.match != null) ? d.match + "%" : "—";
+      var am = (d.aiMatch != null) ? (d.aiMatch + "%") : "—";
+      tr.innerHTML = "<td>" + escHtml(d.name) + "</td>" +
+        "<td style='font-weight:700;color:var(--green)'>" + d.score + "</td>" +
+        "<td>" + d.grade + "</td>" +
+        "<td>" + mt + "</td>" +
+        "<td style='color:var(--green);font-weight:700'>" + am + "</td>" +
+        "<td>" + escHtml(d.problems || "—") + (d.aiSummary ? "<br><span style='color:var(--muted)'>AI：" + escHtml(d.aiSummary) + "</span>" : "") + "</td>";
+      tb.appendChild(tr);
+    });
+    wrap.style.display = btData.length ? "block" : "none";
+    $("btExport").disabled = !btData.length;
+    $("btRepPdf").disabled = !btData.length;
+    $("btRepWord").disabled = !btData.length;
+  }
+  $("btFiles").addEventListener("change", async function (e) {
+    var files = Array.from(e.target.files || []);
+    e.target.value = "";
+    if (!files.length) return;
+    $("btStatus").textContent = "正在读取 " + files.length + " 份简历…";
+    btData = [];
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      var nm = (f.name || "").toLowerCase();
+      var text = "";
+      try {
+        if (nm.endsWith(".docx")) text = await readDocx(f);
+        else if (nm.endsWith(".pdf")) { try { text = await readPdf(f); } catch (e) { continue; } }
+        else if (nm.endsWith(".doc")) continue;
+        else text = await new Promise(function (res) { var rd = new FileReader(); rd.onload = function () { res(String(rd.result || "")); }; rd.readAsText(f); });
+      } catch (err) { continue; }
+      if (!text || !text.trim()) continue;
+      var r = analyzeResume(text);
+      if (!r.dims.length) continue;
+      btData.push({ name: f.name, score: r.total, grade: gradeOf(r.total), match: btMatchOf(text), aiMatch: null, aiSummary: "", problems: r.problems.slice(0, 2).join("；"), text: text });
+    }
+    renderBt();
+    $("btStatus").textContent = "完成 · " + btData.length + " 份（PDF/.doc 自动跳过）";
+  });
+  $("jdGlobal").addEventListener("input", function () {
+    saveJd();
+    if (btData.length) { btData.forEach(function (d) { d.match = btMatchOf(d.text); }); renderBt(); }
+  });
+  $("btAi").addEventListener("click", async function () {
+    if (!btData.length) { toast("先选择多份简历"); return; }
+    var jd = $("jdGlobal").value.trim();
+    if (!jd) { toast("先在批量诊断里填写本次岗位 JD"); return; }
+    if (!aiReady()) { openAiModal(); return; }
+    $("btAi").disabled = true;
+    var done = 0;
+    for (var i = 0; i < btData.length; i++) {
+      $("btAiStatus").textContent = "AI 评估中 " + (i + 1) + "/" + btData.length + "…";
+      try {
+        var raw = await aiCall(
+          "你是资深招聘顾问。请评估这份简历与目标岗位 JD 的匹配度，只输出一个 JSON 对象，不要任何其他文字：{\"match\": 0-100 的整数, \"summary\": \"一句话结论（不超过 40 字）\", \"strengths\": [\"匹配点1\", ...], \"gaps\": [\"差距1\", ...]}",
+          "【简历】\n" + btData[i].text + "\n\n【JD】\n" + jd
+        );
+        var o = parseAiJson(raw);
+        if (o) {
+          btData[i].aiMatch = (o.match != null) ? Math.max(0, Math.min(100, Math.round(Number(o.match) || 0))) : null;
+          btData[i].aiSummary = String(o.summary || "");
+        } else {
+          btData[i].aiSummary = "AI 返回格式异常";
+        }
+      } catch (e) {
+        btData[i].aiSummary = "AI 评估失败：" + e.message;
+      }
+      done++;
+      renderBt();
+    }
+    $("btAi").disabled = false;
+    $("btAiStatus").textContent = "AI 评估完成 " + done + "/" + btData.length + "（费用按量）";
+    toast("AI 评估完成");
+  });
+  $("btClear").addEventListener("click", function () { btData = []; renderBt(); $("btStatus").textContent = "已清空"; });
+  $("btExport").addEventListener("click", function () {
+    if (!btData.length) return;
+    var rows = [["文件名", "简历分", "等级", "岗位匹配", "AI匹配", "问题", "AI结论"]].concat(btData.map(function (d) {
+      return [d.name, d.score, d.grade, (d.match != null ? d.match + "%" : ""), (d.aiMatch != null ? d.aiMatch + "%" : ""), d.problems || "", d.aiSummary || ""];
+    }));
+    var csv = rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
+    var blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "简历批量诊断.csv";
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+  });
+
+  // ===== 批量诊断报告 =====
+  function buildBatchReportText() {
+    if (!btData.length) return "";
+    var now = new Date();
+    var dateStr = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    var jd = $("jdGlobal").value.trim();
+    var scores = btData.map(function (d) { return d.score; });
+    var avg = Math.round(scores.reduce(function (a, b) { return a + b; }, 0) / scores.length);
+    var mx = Math.max.apply(null, scores), mn = Math.min.apply(null, scores);
+    var lines = ["【简历批量诊断报告】", "生成时间：" + dateStr, "简历数量：" + btData.length + " 份"];
+    if (jd) lines.push("目标岗位 JD：" + (jd.length > 80 ? jd.slice(0, 80) + "…" : jd));
+    lines.push("简历分：平均 " + avg + " 分 / 最高 " + mx + " 分 / 最低 " + mn + " 分");
+    var mv = btData.map(function (d) { return d.match; }).filter(function (v) { return v != null; });
+    if (mv.length) lines.push("岗位匹配：平均 " + Math.round(mv.reduce(function (a, b) { return a + b; }, 0) / mv.length) + "%");
+    var av = btData.map(function (d) { return d.aiMatch; }).filter(function (v) { return v != null; });
+    if (av.length) lines.push("AI 评估：已完成 " + av.length + " 份，平均 " + Math.round(av.reduce(function (a, b) { return a + b; }, 0) / av.length) + "%");
+    lines.push("", "—— 明细 ——");
+    btData.forEach(function (d, i) {
+      lines.push((i + 1) + ". " + d.name + "｜简历分 " + d.score + "（" + d.grade + "）" +
+        (d.match != null ? "｜岗位匹配 " + d.match + "%" : "") +
+        (d.aiMatch != null ? "｜AI " + d.aiMatch + "%" : ""));
+      if (d.problems) lines.push("   问题：" + d.problems);
+      if (d.aiSummary) lines.push("   AI 结论：" + d.aiSummary);
+    });
+    return lines.join("\n");
+  }
+  $("btRepPdf").addEventListener("click", function () {
+    var txt = buildBatchReportText();
+    if (!txt) { toast("先上传简历"); return; }
+    printText("简历批量诊断报告", txt);
+  });
+  $("btRepWord").addEventListener("click", function () {
+    var txt = buildBatchReportText();
+    if (!txt) { toast("先上传简历"); return; }
+    downloadDoc("简历批量诊断报告", txt);
   });
 
   refreshAiStatus();
